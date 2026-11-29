@@ -14,6 +14,7 @@ from backend.database.db_manager import get_session
 from backend.database.models import Newsletter, ToolRecord, NewsletterStatus, PublishedTool
 from backend.services.research_service import ResearchService
 from backend.services.content_service import ContentService
+from backend.services.openrouter_service import OpenRouterService
 from backend.content_generation.content_generator import ContentGenerator
 from backend.pdf_generator.pdf_creator import PDFCreator
 from backend.template_engine.html_renderer import HTMLRenderer
@@ -162,8 +163,6 @@ async def generate_newsletter(
     custom_prompt = None
 
     if payload:
-        if payload.template:
-            selected_template = payload.template
         if payload.tool_count:
             tool_count = payload.tool_count
         if payload.pages_per_tool:
@@ -172,8 +171,6 @@ async def generate_newsletter(
             generation_mode = payload.generation_mode
         if payload.custom_prompt:
             custom_prompt = payload.custom_prompt
-    elif template:
-        selected_template = template
 
     if _task_status["status"] == "running":
         return {
@@ -276,7 +273,11 @@ async def preview_newsletter(newsletter_id: int):
             "title": settings.hal_newsletter_title,
             "pages_per_tool": getattr(newsletter, "pages_per_tool", 1) or 1,
         }
-        return renderer.render_newsletter(tools_data, issue_info, template_name=newsletter.template_name or "modern")
+        try:
+            issue_info["openrouter_rankings"] = await OpenRouterService().get_weekly_rankings()
+        except Exception:
+            pass
+        return renderer.render_newsletter(tools_data, issue_info, template_name="modern")
 
     raise HTTPException(status_code=404, detail="Preview HTML not available.")
 
@@ -321,8 +322,7 @@ async def update_tool(newsletter_id: int, tool_num: int, update: dict):
                 "title": settings.hal_newsletter_title,
             }
             pdf_creator = PDFCreator()
-            tpl = getattr(newsletter, "template_name", "classic") or "classic"
-            await pdf_creator.generate_pdf(tools_data, issue_info, newsletter.pdf_path, template_name=tpl)
+            await pdf_creator.generate_pdf(tools_data, issue_info, newsletter.pdf_path, template_name="modern")
 
     return {"status": "updated", "tool_number": tool_num}
 
@@ -378,8 +378,7 @@ async def regenerate_tool(newsletter_id: int, tool_num: int):
                 "title": settings.hal_newsletter_title,
             }
             pdf_creator = PDFCreator()
-            tpl = getattr(newsletter, "template_name", "classic") or "classic"
-            await pdf_creator.generate_pdf(tools_data, issue_info, newsletter.pdf_path, template_name=tpl)
+            await pdf_creator.generate_pdf(tools_data, issue_info, newsletter.pdf_path, template_name="modern")
 
     return {"status": "regenerated", "tool": new_content}
 
@@ -425,9 +424,12 @@ async def download_newsletter(newsletter_id: int):
                 "title": settings.hal_newsletter_title,
                 "pages_per_tool": getattr(newsletter, "pages_per_tool", 1) or 1,
             }
+            try:
+                issue_info["openrouter_rankings"] = await OpenRouterService().get_weekly_rankings()
+            except Exception:
+                pass
             pdf_creator = PDFCreator()
-            tpl = getattr(newsletter, "template_name", "modern") or "modern"
-            await pdf_creator.generate_pdf(tools_data, issue_info, pdf_path, template_name=tpl)
+            await pdf_creator.generate_pdf(tools_data, issue_info, pdf_path, template_name="modern")
 
     filename = Path(pdf_path).name
     return FileResponse(

@@ -5,7 +5,7 @@ import logging
 import re
 
 from backend.content_generation.gemini_client import GeminiClient
-from backend.content_generation.prompt_templates import TOOL_CONTENT_PROMPT, GN3_HAL_CONTENT_PROMPT
+from backend.content_generation.prompt_templates import TOOL_CONTENT_PROMPT
 
 logger = logging.getLogger(__name__)
 
@@ -24,19 +24,13 @@ class ContentGenerator:
     def __init__(self):
         self.gemini = GeminiClient()
 
-    async def generate_tool_content(
-        self,
-        tool_data: dict,
-        custom_focus: str | None = None,
-        template_name: str = "classic",
-    ) -> dict:
+    async def generate_tool_content(self, tool_data: dict, custom_focus: str | None = None) -> dict:
         """
         Generate structured content for a single AI tool.
 
         Args:
             tool_data: dict with at minimum {name, category, website, research_data}
             custom_focus: optional user focus/instruction to guide the angle of content
-            template_name: "classic" | "modern" | "gn3_hal"
 
         Returns:
             Validated dict with all required content fields.
@@ -45,11 +39,7 @@ class ContentGenerator:
         if custom_focus:
             custom_focus_section = f"\n## Editorial Direction / Custom Focus\nPlease tailor the content, practical examples, and workflow guidance towards this focus: {custom_focus}\n"
 
-        selected_prompt_template = (
-            GN3_HAL_CONTENT_PROMPT if template_name == "gn3_hal" else TOOL_CONTENT_PROMPT
-        )
-
-        prompt = selected_prompt_template.format(
+        prompt = TOOL_CONTENT_PROMPT.format(
             tool_name=tool_data.get("name", "Unknown Tool"),
             category=tool_data.get("category", "AI Tool"),
             website=tool_data.get("website", ""),
@@ -59,7 +49,7 @@ class ContentGenerator:
 
         raw = await self.gemini.generate(prompt)
         content = self._parse_json(raw)
-        content = self._validate_and_patch(content, tool_data, is_gn3_hal=(template_name == "gn3_hal"))
+        content = self._validate_and_patch(content, tool_data)
         return content
 
     # ------------------------------------------------------------------
@@ -79,12 +69,12 @@ class ContentGenerator:
             logger.error("Could not parse JSON from Gemini response:\n%s", raw[:500])
             raise ValueError("Gemini did not return valid JSON.")
 
-    def _validate_and_patch(self, content: dict, tool_data: dict, is_gn3_hal: bool = False) -> dict:
+    def _validate_and_patch(self, content: dict, tool_data: dict) -> dict:
         """Ensure all required fields are present; fill defaults from tool_data."""
         tool_name = content.get("name") or tool_data.get("name", "AI Tool")
         category = content.get("category") or tool_data.get("category", "Workplace Productivity")
 
-        # 1. Basic text fields (Safe, non-classified, plain-English defaults)
+        # 1. Basic text fields — non-technical, MRO-focused defaults
         for field in ["name", "category", "overview", "what_it_does", "how_it_works",
                       "practical_applications", "hal_use_case", "hal_example_workflow",
                       "website", "website_display", "pricing_tier", "pricing_details", "security_note"]:
@@ -94,23 +84,17 @@ class ContentGenerator:
                 elif field == "category":
                     content["category"] = category
                 elif field == "overview":
-                    if is_gn3_hal:
-                        content["overview"] = f"{tool_name} is a friendly workplace AI helper that takes the routine work out of daily {category.lower()} tasks, giving you more time to focus on what matters."
-                    else:
-                        content["overview"] = f"Think of {tool_name} as an intelligent digital assistant that streamlines {category.lower()} workflows, helping teams save hours of manual effort."
+                    content["overview"] = f"{tool_name} is a friendly workplace AI helper that takes the routine work out of daily {category.lower()} tasks, giving you more time to focus on what matters."
                 elif field == "what_it_does":
-                    if is_gn3_hal:
-                        content["what_it_does"] = f"{tool_name} helps employees draft letters, organize messy lists, summarize lengthy booklets, and answer questions instantly in plain words."
-                    else:
-                        content["what_it_does"] = f"{tool_name} simplifies complex engineering and administrative workflows by analyzing input data, automating repetitive tasks, and providing clean, verified outputs for immediate team collaboration."
+                    content["what_it_does"] = f"{tool_name} helps employees draft letters, organize messy lists, summarize lengthy booklets, and answer questions instantly in plain words."
                 elif field == "how_it_works":
-                    content["how_it_works"] = f"Users provide source data or open active project files; the AI processes the context in real-time, delivering structured deliverables under employee supervision."
+                    content["how_it_works"] = f"Open {tool_name} in your web browser, drop in your notes or documents, type what you need in everyday language, and get a clean result in seconds."
                 elif field == "practical_applications":
-                    content["practical_applications"] = f"Practical applications include drafting documentation, organizing procurement tables, standardizing inspection reports, and preparing review presentations."
+                    content["practical_applications"] = "Practical applications include drafting routine memos, organizing vendor quotations into clean comparison tables, summarizing equipment manuals into daily checklists, and preparing shift handover summaries."
                 elif field == "hal_use_case":
-                    content["hal_use_case"] = f"Employees across engineering, operations, and administrative divisions can leverage {tool_name} to standardize equipment logs, summarize supplier guidelines, and compile monthly review packets."
+                    content["hal_use_case"] = f"Employees across MRO operations, stores, planning, and administrative divisions can leverage {tool_name} to standardize equipment logs, summarize supplier guidelines, and compile monthly review packets."
                 elif field == "hal_example_workflow":
-                    content["hal_example_workflow"] = f"Standardizing equipment vendor guidelines into a concise 2-page operational checklist."
+                    content["hal_example_workflow"] = "Converting a 30-page equipment manual into a 1-page daily inspection checklist."
                 elif field == "website":
                     content["website"] = tool_data.get("website", "")
                 elif field == "website_display":
@@ -121,22 +105,29 @@ class ContentGenerator:
                 elif field == "pricing_details":
                     content["pricing_details"] = tool_data.get("pricing_details", "Free basic tier available; premium plans for advanced features.")
                 elif field == "security_note":
-                    content["security_note"] = "⚠ Do not upload classified, proprietary, or project-sensitive company data to external AI platforms. — HAL IT Security"
+                    content["security_note"] = "⚠ Always follow HAL IT Security rules. Never enter classified, defense-related, or private company data into external AI tools. — HAL IT Security"
 
-        # GN3-HAL specific fields: everyday_analogy & before_and_after
-        if is_gn3_hal or "everyday_analogy" in content:
-            if not content.get("everyday_analogy"):
-                content["everyday_analogy"] = f"Think of {tool_name} like your smartphone's autocorrect, but for whole office memos, spreadsheets, and equipment checklists."
+        # Everyday Analogy
+        if not content.get("everyday_analogy"):
+            content["everyday_analogy"] = f"Think of {tool_name} like your smartphone's autocorrect, but for whole office memos, spreadsheets, and equipment checklists."
 
-        if is_gn3_hal or "before_and_after" in content:
-            bna = content.get("before_and_after")
-            if not isinstance(bna, dict):
-                bna = {}
-            bna.setdefault("pain_before", "Spending 2 to 3 hours manually reading, copying, and reformatting notes between different documents and spreadsheets.")
-            bna.setdefault("relief_after", f"With {tool_name}, ask what you need in plain words and receive a clean, finished draft in under 60 seconds.")
-            content["before_and_after"] = bna
+        # Before & After
+        bna = content.get("before_and_after")
+        if not isinstance(bna, dict):
+            bna = {}
+        bna.setdefault("pain_before", "Spending 2 to 3 hours manually reading, copying, and reformatting notes between different documents and spreadsheets.")
+        bna.setdefault("relief_after", f"With {tool_name}, ask what you need in plain words and receive a clean, finished draft in under 60 seconds.")
+        content["before_and_after"] = bna
 
-        # 2. Key features (ensure list of 5 items for full vertical fill)
+        # MRO departments applicable
+        if not content.get("mro_departments_applicable"):
+            content["mro_departments_applicable"] = [
+                "Technical Records & Documentation",
+                "Stores & Supply Chain Management",
+                "Quality Assurance (QA)",
+            ]
+
+        # 2. Key features (ensure list of 5 items)
         kf = content.get("key_features")
         if not isinstance(kf, list) or len(kf) < 5:
             existing = [str(f) for f in (kf or [])]
@@ -145,7 +136,7 @@ class ContentGenerator:
                 "Instant Plain-English Answers: Understands normal everyday questions without needing technical commands.",
                 "Ready-to-Use Formatting: Turns rough notes or vendor files into tidy, formatted tables and summaries.",
                 "Zero Installation Hassle: Opens directly in your regular web browser with straightforward access.",
-                "Human-in-the-Loop Review: Keeps you in complete control to review and adjust every output before sharing."
+                "Human-in-the-Loop Review: Keeps you in complete control to review and adjust every output before sharing.",
             ]
             while len(existing) < 5:
                 existing.append(fallback_features[len(existing)])
@@ -159,17 +150,17 @@ class ContentGenerator:
             content["how_it_works_steps"] = [
                 {
                     "step": "01",
-                    "title": "Provide Material" if is_gn3_hal else "Define & Connect",
+                    "title": "Provide Material",
                     "desc": f"Drop in your messy notes, open your spreadsheet, or paste standard text directly into {tool_name}."
                 },
                 {
                     "step": "02",
-                    "title": "Ask in Plain Words" if is_gn3_hal else "Intelligent Processing",
+                    "title": "Ask in Plain Words",
                     "desc": "Type what you need in normal everyday English—just like asking a colleague at the next desk."
                 },
                 {
                     "step": "03",
-                    "title": "Review & Use Output" if is_gn3_hal else "Review & Apply",
+                    "title": "Review & Use Output",
                     "desc": "Check the organized summary or table, make any quick adjustments, and put it to work immediately."
                 }
             ]
@@ -182,18 +173,18 @@ class ContentGenerator:
                 patched_steps.append({"step": num, "title": title, "desc": desc})
             content["how_it_works_steps"] = patched_steps
 
-        # 4. Where it helps (ensure 3 cards)
+        # 4. Where it helps (ensure 3 cards — MRO focused)
         wih = content.get("where_it_helps")
         if not isinstance(wih, list) or len(wih) < 3:
             content["where_it_helps"] = [
                 {
                     "icon": "📋",
-                    "title": "Office & Administration",
-                    "desc": "Draft clean memos, summarize meeting notes, and prepare announcements in minutes."
+                    "title": "Technical Records & Documentation",
+                    "desc": "Draft clean memos, summarize technical orders, and prepare shift handover notes in minutes."
                 },
                 {
                     "icon": "📦",
-                    "title": "Stores & Procurement",
+                    "title": "Stores & Supply Chain",
                     "desc": "Compare vendor quotes, organize item descriptions, and track incoming delivery lists."
                 },
                 {
@@ -204,43 +195,43 @@ class ContentGenerator:
             ]
         else:
             patched_wih = []
-            default_icons = ["📋", "📦", "🔧"] if is_gn3_hal else ["📝", "📊", "⚙️"]
+            default_icons = ["📋", "📦", "🔧"]
             for i, item in enumerate(wih[:3]):
                 if isinstance(item, dict):
                     icon = item.get("icon") or default_icons[i]
-                    title = item.get("title") or f"Domain {i+1}"
+                    title = item.get("title") or f"MRO Department {i+1}"
                     desc = item.get("desc") or "Streamlines daily workplace workflows."
                     patched_wih.append({"icon": icon, "title": title, "desc": desc})
                 else:
-                    patched_wih.append({"icon": default_icons[i], "title": f"Domain {i+1}", "desc": str(item)})
+                    patched_wih.append({"icon": default_icons[i], "title": f"MRO Department {i+1}", "desc": str(item)})
             content["where_it_helps"] = patched_wih
 
         # 5. Feature snapshot (Compact, ends cleanly after Key Advantage)
         fs = content.get("feature_snapshot")
         if not isinstance(fs, dict):
             fs = {}
-        fs.setdefault("input_badge", "STEP 1: INPUT" if is_gn3_hal else "INPUT")
+        fs.setdefault("input_badge", "STEP 1: INPUT")
         fs.setdefault("input_icon", "📄")
-        fs.setdefault("input_title", "Messy Notes or Data" if is_gn3_hal else "Source Files / Data")
+        fs.setdefault("input_title", "Messy Notes or Data")
         fs.setdefault("input_desc", "Rough notes or standard documents")
-        fs.setdefault("ai_step_badge", "STEP 2: SIMPLE AI" if is_gn3_hal else "AI STEP")
-        fs.setdefault("ai_step_icon", "✨" if is_gn3_hal else "⚡")
-        fs.setdefault("ai_step_title", "Plain English Request" if is_gn3_hal else "Contextual Processing")
+        fs.setdefault("ai_step_badge", "STEP 2: SIMPLE AI")
+        fs.setdefault("ai_step_icon", "✨")
+        fs.setdefault("ai_step_title", "Plain English Request")
         fs.setdefault("ai_step_desc", "Ask in everyday language")
-        fs.setdefault("output_badge", "STEP 3: READY OUTPUT" if is_gn3_hal else "OUTPUT")
-        fs.setdefault("output_icon", "✅" if is_gn3_hal else "📊")
-        fs.setdefault("output_title", "Tidy Deliverable" if is_gn3_hal else "Verified Deliverable")
+        fs.setdefault("output_badge", "STEP 3: READY OUTPUT")
+        fs.setdefault("output_icon", "✅")
+        fs.setdefault("output_title", "Tidy Deliverable")
         fs.setdefault("output_desc", "Clean summary, list, or table")
-        fs.setdefault("key_advantage", f"Eliminates hours of tedious manual typing and repetitive paperwork.")
+        fs.setdefault("key_advantage", "Eliminates hours of tedious manual typing and repetitive paperwork.")
         content["feature_snapshot"] = fs
 
-        # 6. Impact Metrics (Fills Column 3 below Feature Snapshot)
+        # 6. Impact Metrics
         im = content.get("impact_metrics")
         if not isinstance(im, dict):
             im = {}
         im.setdefault("time_saved", "~3 to 5 hours saved every week on routine office paperwork")
         im.setdefault("key_metric", "Finish routine drafts 70% faster")
-        im.setdefault("target_departments", "Administration, Stores, Maintenance, Accounts, Quality")
+        im.setdefault("target_departments", "Technical Records, Stores, QA, Planning & Production")
         im.setdefault("learning_curve", "Zero (No technical skills needed, works like a standard search)")
         content["impact_metrics"] = im
 
@@ -250,25 +241,25 @@ class ContentGenerator:
             sp = content.get("sample_prompt")
             ap = content.get("advanced_prompt")
             aw = {
-                "label": "60-SECOND QUICK TRYOUT (COPY & PASTE TODAY)" if is_gn3_hal else "TRY IT IN YOUR WORKFLOW",
-                "standard_title": "EVERYDAY 60-SECOND TRYOUT PROMPT" if is_gn3_hal else "ROUTINE TASK PROMPT",
-                "standard_body": sp or f"Please summarize this equipment overview into 3 simple bullet points for our daily shift handover meeting.",
-                "advanced_title": "ORGANIZED COMPARISON SHORTCUT" if is_gn3_hal else "ADVANCED POWER WORKFLOW",
-                "advanced_body": ap or f"Compare the two lists below, highlight any items with different quantities or descriptions, and put the result in a neat 3-column table."
+                "label": "60-SECOND QUICK TRYOUT (COPY & PASTE TODAY)",
+                "standard_title": "EVERYDAY 60-SECOND TRYOUT PROMPT",
+                "standard_body": sp or "Please summarize this equipment overview into 3 simple bullet points for our daily shift handover meeting.",
+                "advanced_title": "ORGANIZED COMPARISON SHORTCUT",
+                "advanced_body": ap or "Compare the two lists below, highlight any items with different quantities or descriptions, and put the result in a neat 3-column table."
             }
         else:
-            aw.setdefault("label", "60-SECOND QUICK TRYOUT" if is_gn3_hal else "TRY IT IN YOUR WORKFLOW")
-            aw.setdefault("standard_title", "EVERYDAY TRYOUT PROMPT" if is_gn3_hal else "STANDARD WORKFLOW")
-            aw.setdefault("standard_body", f"Please organize these meeting notes into a 3-point action checklist with assigned names.")
-            aw.setdefault("advanced_title", "TABLE ORGANIZER SHORTCUT" if is_gn3_hal else "ADVANCED CONFIGURATION")
-            aw.setdefault("advanced_body", f"Convert the following unstructured list into a clear table with columns for Item, Quantity, and Status.")
+            aw.setdefault("label", "60-SECOND QUICK TRYOUT (COPY & PASTE TODAY)")
+            aw.setdefault("standard_title", "EVERYDAY TRYOUT PROMPT")
+            aw.setdefault("standard_body", "Please organize these meeting notes into a 3-point action checklist with assigned names.")
+            aw.setdefault("advanced_title", "TABLE ORGANIZER SHORTCUT")
+            aw.setdefault("advanced_body", "Convert the following unstructured list into a clear table with columns for Item, Quantity, and Status.")
         content["adaptive_workflow"] = aw
 
         # 8. Page 2 Dossier (Zero Redundancy, Zero Empty Space)
         p2 = content.get("page_2_dossier")
         if not isinstance(p2, dict):
             p2 = {}
-        
+
         # Integration Architecture / Quickstart
         ia = p2.get("integration_architecture") if isinstance(p2.get("integration_architecture"), dict) else {}
         ia.setdefault("environment", "Standard web browsers (Chrome, Edge), Excel/Office, or Desktop.")

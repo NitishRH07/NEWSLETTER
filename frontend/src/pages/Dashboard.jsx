@@ -26,7 +26,6 @@ export default function Dashboard() {
   const [previewHtml, setPreviewHtml] = useState(null)
   const [showPreview, setShowPreview] = useState(false)
   const [toast, setToast] = useState(null)
-  const [selectedTemplate, setSelectedTemplate] = useState('modern')
   const [toolCount, setToolCount] = useState(3)
   const [pagesPerTool, setPagesPerTool] = useState(1)
   const [generationMode, setGenerationMode] = useState('direct') // 'direct' | 'custom'
@@ -48,9 +47,6 @@ export default function Dashboard() {
         const latest = list[0]
         setNewsletter(latest)
         setTools(latest.tools || [])
-        if (latest.template_name) {
-          setSelectedTemplate(latest.template_name)
-        }
       }
     } catch (_) {}
   }
@@ -104,7 +100,7 @@ export default function Dashboard() {
 
   useEffect(() => () => clearInterval(pollRef.current), [])
 
-  const handleGenerate = async (templateToUse = selectedTemplate) => {
+  const handleGenerate = async () => {
     setGenerating(true)
     setGenError(null)
     setLogs([])
@@ -114,15 +110,14 @@ export default function Dashboard() {
 
     const modeLabel = generationMode === 'custom' && customPrompt.trim()
       ? `Custom Focus ("${customPrompt.trim().slice(0, 32)}...")`
-      : 'Direct Auto-Discovery'
+      : 'Direct Auto-Discovery (HAL MRO)'
 
-    const totalPagesTarget = toolCount * pagesPerTool
-    const tplName = templateToUse === 'gn3_hal' ? 'Template 3 (GN3-HAL)' : templateToUse === 'modern' ? 'Template 2 (Modern)' : 'Template 1 (Classic)'
-    addLog(`Initiating pipeline: ${toolCount} tool(s) × ${pagesPerTool} pg = ${totalPagesTarget}-page PDF, ${tplName}, ${modeLabel}…`, 'info')
+    const totalPagesTarget = toolCount * pagesPerTool + 1
+    addLog(`Initiating pipeline: ${toolCount} tool(s) × ${pagesPerTool} pg + AI Pulse Chart = ${totalPagesTarget}-page A4 PDF, ${modeLabel}…`, 'info')
 
     try {
       const res = await newsletterApi.generate({
-        template: templateToUse,
+        template: 'modern',
         tool_count: toolCount,
         pages_per_tool: pagesPerTool,
         generation_mode: generationMode,
@@ -223,11 +218,9 @@ export default function Dashboard() {
           <div className="stat-sub">Recorded in SQLite</div>
         </div>
         <div className="stat-card">
-          <div className="stat-label">Selected Layout</div>
-          <div className="stat-value" style={{ textTransform: 'capitalize' }}>
-            {selectedTemplate} Edition
-          </div>
-          <div className="stat-sub">Strict 3-Page A4 Grid</div>
+          <div className="stat-label">Edition Focus</div>
+          <div className="stat-value">HAL MRO Staff</div>
+          <div className="stat-sub">14 Functional Departments · Plain English</div>
         </div>
         <div className="stat-card">
           <div className="stat-label">Security Protocol</div>
@@ -245,96 +238,9 @@ export default function Dashboard() {
           </div>
           <h2 className="cockpit-title">Weekly Newsletter Generator</h2>
           <p className="cockpit-desc">
-            Initiate automated research across enterprise engineering AI tools, verify live URLs, 
-            generate defense-tailored aerospace content, and render a print-ready 3-page A4 PDF.
+            Discover plain-English AI tools tailored for HAL&apos;s 14 Aircraft MRO departments, 
+            verify live URLs, and compile an easy-to-read A4 PDF with the weekly OpenRouter usage chart.
           </p>
-
-          {/* Template Selector */}
-          <div className="template-picker-section">
-            <div className="picker-header">
-              <span className="picker-icon">🎨</span>
-              <span className="picker-title">Select Edition Design Template:</span>
-            </div>
-
-            <div className="template-selector-grid">
-              {/* Option 1: Classic Corporate */}
-              <div
-                className={`template-box ${selectedTemplate === 'classic' ? 'is-selected' : ''}`}
-                onClick={() => setSelectedTemplate('classic')}
-              >
-                <div className="box-top-tag">
-                  <span className="box-pill">TEMPLATE 1</span>
-                  {selectedTemplate === 'classic' ? (
-                    <span className="check-pill">✓ SELECTED</span>
-                  ) : (
-                    <span className="hint-pill">Select</span>
-                  )}
-                </div>
-                <div className="box-thumb">
-                  <img src="/template_classic.png" alt="Classic Corporate Template" />
-                </div>
-                <div className="box-body">
-                  <div className="box-heading">Classic Corporate Edition</div>
-                  <div className="box-desc">
-                    5 horizontal structured rows, circular icon badges, split prompt/QR boxes, and LCA Tejas watermark.
-                  </div>
-                </div>
-              </div>
-
-              {/* Option 2: Modern Infographic */}
-              <div
-                className={`template-box ${selectedTemplate === 'modern' ? 'is-selected' : ''}`}
-                onClick={() => setSelectedTemplate('modern')}
-              >
-                <div className="box-top-tag">
-                  <span className="box-pill">TEMPLATE 2</span>
-                  {selectedTemplate === 'modern' ? (
-                    <span className="check-pill">✓ SELECTED</span>
-                  ) : (
-                    <span className="hint-pill">Select</span>
-                  )}
-                </div>
-                <div className="box-thumb">
-                  <img src="/template_modern.jpg" alt="Modern Infographic Template" />
-                </div>
-                <div className="box-body">
-                  <div className="box-heading">Modern Infographic Edition</div>
-                  <div className="box-desc">
-                    Modular 3-column grid, tool-specific timeline, Feature Snapshot pipeline, and HAL workplace applications.
-                  </div>
-                </div>
-              </div>
-
-              {/* Option 3: GN3-HAL (Employee Edition) */}
-              <div
-                className={`template-box ${selectedTemplate === 'gn3_hal' ? 'is-selected' : ''}`}
-                onClick={() => setSelectedTemplate('gn3_hal')}
-              >
-                <div className="box-top-tag">
-                  <span className="box-pill" style={{ background: '#059669', color: '#fff' }}>TEMPLATE 3</span>
-                  {selectedTemplate === 'gn3_hal' ? (
-                    <span className="check-pill" style={{ background: '#059669', color: '#fff' }}>✓ SELECTED</span>
-                  ) : (
-                    <span className="hint-pill">Select</span>
-                  )}
-                </div>
-                <div className="box-thumb" style={{ background: '#f0fdf4', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <div style={{ textAlign: 'center', padding: '10px 4px' }}>
-                    <div style={{ fontSize: '28px', marginBottom: '4px' }}>💡✨</div>
-                    <span style={{ fontSize: '11px', fontWeight: '800', color: '#065f46', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                      GN3-HAL Employee Edition
-                    </span>
-                  </div>
-                </div>
-                <div className="box-body">
-                  <div className="box-heading" style={{ color: '#059669' }}>GN3-HAL (Employee Edition)</div>
-                  <div className="box-desc">
-                    Tailored for non-technical staff: everyday analogies, Before &amp; After stories, visual 3-step flows, zero jargon, and 60-second tryouts.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
 
           {/* Tool Count & Generation Strategy Controls */}
           <div className="config-section-wrapper">
@@ -380,7 +286,7 @@ export default function Dashboard() {
                   <span>Editorial Depth per Tool:</span>
                 </div>
                 <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: '800' }}>
-                  Total: {toolCount * pagesPerTool} Page{toolCount * pagesPerTool > 1 ? 's' : ''} A4 PDF
+                  Total: {toolCount * pagesPerTool + 1} Pages A4 PDF (incl. AI Pulse Graph)
                 </span>
               </div>
               <div className="depth-pill-grid">
@@ -448,47 +354,47 @@ export default function Dashboard() {
                   </div>
                   <textarea
                     className="custom-prompt-textarea"
-                    placeholder="e.g., Focus on AI tools for technical report writing, document indexing, and PDF summarization... Or: 'Feature Cursor, Julius AI, and Claude Code'."
+                    placeholder="e.g., Focus on plain-English tools for Aircraft Inspection checklists, Stores & Supply Chain Excel tracking, or NDT & QA report summarization..."
                     value={customPrompt}
                     onChange={(e) => setCustomPrompt(e.target.value)}
                     rows={3}
                   />
                   <div className="prompt-suggestions-row">
-                    <span className="suggestions-tag">Quick Topics:</span>
+                    <span className="suggestions-tag">MRO Quick Topics:</span>
                     <button
                       type="button"
                       className="prompt-chip"
-                      onClick={() => setCustomPrompt('Focus on tools for Excel data analysis, spreadsheet modeling, and automated charts')}
+                      onClick={() => setCustomPrompt('Focus on easy AI tools for Aircraft Induction, Airframe Maintenance, and NDT inspection checklists')}
                     >
-                      📊 Excel &amp; Data
+                      ✈ Inspection &amp; NDT
                     </button>
                     <button
                       type="button"
                       className="prompt-chip"
-                      onClick={() => setCustomPrompt('Focus on AI tools for technical documentation, SOP writing, and manual indexing')}
+                      onClick={() => setCustomPrompt('Focus on simple AI tools for Technical Records, maintenance manuals, and SOP flowchart creation')}
                     >
-                      📝 Technical SOPs
+                      📋 Technical Records
                     </button>
                     <button
                       type="button"
                       className="prompt-chip"
-                      onClick={() => setCustomPrompt('Focus on AI tools for terminal automation, code refactoring, and software development')}
+                      onClick={() => setCustomPrompt('Focus on plain-English AI helpers for Stores & Supply Chain inventory tracking and vendor quote comparison')}
                     >
-                      💻 Coding &amp; Automation
+                      📦 Stores &amp; Supply Chain
                     </button>
                     <button
                       type="button"
                       className="prompt-chip"
-                      onClick={() => setCustomPrompt('Focus on AI tools for PDF literature reviews, paper analysis, and technical search')}
+                      onClick={() => setCustomPrompt('Focus on AI tools for Engine, Avionics, Landing Gear, and Mechanical Maintenance shift handover notes')}
                     >
-                      📑 Research &amp; Papers
+                      🔧 Engine &amp; Avionics MRO
                     </button>
                     <button
                       type="button"
                       className="prompt-chip"
-                      onClick={() => setCustomPrompt('Focus on AI tools for meeting transcription, action item tracking, and presentation generation')}
+                      onClick={() => setCustomPrompt('Focus on easy AI tools for Quality Assurance (QA), Planning & Production Control, and Ground/Flight Testing reports')}
                     >
-                      🤝 Meetings &amp; Slides
+                      ✅ QA &amp; Planning
                     </button>
                   </div>
                 </div>
@@ -501,7 +407,7 @@ export default function Dashboard() {
             loading={generating}
             currentStep={currentStep}
             error={genError}
-            onClick={() => handleGenerate(selectedTemplate)}
+            onClick={() => handleGenerate()}
           />
         </div>
       </section>
@@ -573,7 +479,7 @@ export default function Dashboard() {
               <div className="preview-bar-left">
                 <span className="dot-green" />
                 <span className="bar-title">Interactive PDF Preview — Issue #{newsletter?.issue_number}</span>
-                <span className="badge badge-navy">{selectedTemplate.toUpperCase()} TEMPLATE</span>
+                <span className="badge badge-navy">HAL MRO EDITION</span>
               </div>
               <div className="preview-bar-right">
                 <button

@@ -10,15 +10,11 @@ logger = logging.getLogger(__name__)
 # Preferred models in priority order for robust multi-model fallback cascade
 MODELS_TO_TRY = [
     "gemini-2.5-flash",
-    "gemini-1.5-flash",
-    "gemini-1.5-flash-8b",
     "gemini-2.0-flash",
     "gemini-2.0-flash-lite",
-    "gemini-3.1-flash-lite",
-    "gemini-3.1-flash-lite-preview",
-    "gemini-3-flash-preview",
+    "gemini-1.5-flash",
+    "gemini-1.5-flash-8b",
     "gemini-1.5-pro",
-    "gemini-flash-latest",
 ]
 
 
@@ -38,7 +34,6 @@ class GeminiClient:
         genai.configure(api_key=settings.gemini_api_key)
 
         if self.model is None:
-            # Pick first available model
             for m in MODELS_TO_TRY:
                 try:
                     self.model = genai.GenerativeModel(m)
@@ -81,8 +76,8 @@ class GeminiClient:
                     logger.info("Successfully generated content with Gemini model: %s", m_name)
                     return response.text
             except Exception as exc:
-                last_error = exc
                 logger.warning("Gemini model %s encountered error: %s — cascading to next model", m_name, exc)
+                last_error = exc
                 continue
 
         raise RuntimeError(f"All Gemini models in fallback cascade failed. Last error: {last_error}")

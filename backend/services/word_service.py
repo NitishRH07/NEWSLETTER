@@ -162,7 +162,7 @@ class WordCreator:
                 op = doc.add_paragraph()
                 op.paragraph_format.space_before = Pt(8)
                 op.paragraph_format.space_after = Pt(4)
-                orun = op.add_run(f"Executive Summary: {overview_text}")
+                orun = op.add_run(f"Plain-English Summary: {overview_text}")
                 orun.font.size = Pt(10)
                 orun.italic = True
                 orun.font.color.rgb = CHARCOAL
@@ -236,7 +236,7 @@ class WordCreator:
                     s_num.bold = True
                     s_num.font.size = Pt(9.5)
                     s_num.font.color.rgb = SAFFRON
-                    s_desc = sp.add_run(step.get('description', ''))
+                    s_desc = sp.add_run(step.get('desc') or step.get('description', ''))
                     s_desc.font.size = Pt(9.5)
             else:
                 hp = doc.add_paragraph()
@@ -265,11 +265,18 @@ class WordCreator:
                 wf_val = wf_p.add_run(ex_wf)
                 wf_val.font.size = Pt(9.5)
 
-            # Adaptive Workflow / Prompt
+            # Adaptive Workflow / 60-Second Tryout Prompt
             adaptive = tool.get("adaptive_workflow", {})
             action_p = doc.add_paragraph()
             action_p.paragraph_format.space_after = Pt(4)
-            if adaptive and adaptive.get("mode_label"):
+            if adaptive and adaptive.get("standard_body"):
+                act_lbl = action_p.add_run(f"{adaptive.get('standard_title', '60-Second Quick Tryout')}: ")
+                act_lbl.bold = True
+                act_lbl.font.size = Pt(9.5)
+                act_lbl.font.color.rgb = NAVY
+                act_val = action_p.add_run(f'"{adaptive.get("standard_body")}"')
+                act_val.font.size = Pt(9.5)
+            elif adaptive and adaptive.get("mode_label"):
                 act_lbl = action_p.add_run(f"Operating Trigger ({adaptive.get('mode_label')}): ")
                 act_lbl.bold = True
                 act_lbl.font.size = Pt(9.5)
@@ -287,7 +294,7 @@ class WordCreator:
                     act_val.font.size = Pt(9.5)
 
             # At-A-Glance Impact Table
-            at_glance = tool.get("at_a_glance", {})
+            at_glance = tool.get("impact_metrics") or tool.get("at_a_glance") or {}
             if at_glance:
                 imp_table = doc.add_table(rows=1, cols=4)
                 imp_table.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -298,10 +305,10 @@ class WordCreator:
                 imp_table.columns[3].width = Inches(1.67)
 
                 items = [
-                    ("TIME SAVINGS", at_glance.get("time_savings", "~3 to 5 hrs/week")),
-                    ("EFFICIENCY", at_glance.get("efficiency_gain", "Up to 60% faster")),
-                    ("TARGET TEAMS", at_glance.get("target_teams", "Engineering & Ops")),
-                    ("LEARNING CURVE", at_glance.get("learning_curve", "Low (15 mins)")),
+                    ("TIME SAVINGS", at_glance.get("time_saved") or at_glance.get("time_savings", "~3 to 5 hrs/week")),
+                    ("EFFICIENCY", at_glance.get("key_metric") or at_glance.get("efficiency_gain", "Up to 70% faster")),
+                    ("MRO TEAMS", at_glance.get("target_departments") or at_glance.get("target_teams", "Technical Records & QA")),
+                    ("LEARNING CURVE", at_glance.get("learning_curve", "Zero (Plain English)")),
                 ]
                 for c_i, (k, v) in enumerate(items):
                     c = imp_table.cell(0, c_i)
@@ -349,10 +356,10 @@ class WordCreator:
                 h3_int_run.font.color.rgb = NAVY
 
                 int_bullets = [
-                    f"Deployment Environment: {integ.get('environment', 'Browser-based SAS / Local client')}",
-                    f"Computation & Privacy Model: {integ.get('computation_model', 'Cloud API / Local inference')}",
-                    f"Supported File Formats: {integ.get('supported_formats', 'PDF, DOCX, CSV, TXT')}",
-                    f"Configuration & Setup: {integ.get('setup_prerequisites', 'Standard SSO or corporate registration')}",
+                    f"Where to Open: {integ.get('environment', 'Standard web browser (Chrome, Edge)')}",
+                    f"How It Runs: {integ.get('computation_model', 'Runs securely in browser')}",
+                    f"Supported File Formats: {integ.get('file_formats') or integ.get('supported_formats', 'PDF, DOCX, XLSX, TXT')}",
+                    f"Quick Setup: {integ.get('setup_instructions') or integ.get('setup_prerequisites', 'Standard corporate sign-in')}",
                 ]
                 for b in int_bullets:
                     bp = doc.add_paragraph(style='List Bullet')
@@ -387,7 +394,7 @@ class WordCreator:
                 # 3. Real-World Case Study
                 case = p2.get("case_study", {})
                 h3_case = doc.add_heading(level=2)
-                h3_case_run = h3_case.add_run(f"3. Workplace Case Study: {case.get('scenario_title', 'Operational Workflow')}")
+                h3_case_run = h3_case.add_run(f"3. MRO Workplace Story: {case.get('title') or case.get('scenario_title', 'Operational Workflow')}")
                 h3_case_run.font.size = Pt(11)
                 h3_case_run.font.color.rgb = NAVY
 
@@ -399,16 +406,16 @@ class WordCreator:
                 c_val1 = case_p.add_run(case.get("context", "") + "\n")
                 c_val1.font.size = Pt(9)
 
-                c_lbl2 = case_p.add_run("Input Payload: ")
+                c_lbl2 = case_p.add_run("What They Input: ")
                 c_lbl2.bold = True
                 c_lbl2.font.size = Pt(9)
-                c_val2 = case_p.add_run(case.get("raw_input_sample", "") + "\n")
+                c_val2 = case_p.add_run((case.get("input_sample") or case.get("raw_input_sample", "")) + "\n")
                 c_val2.font.size = Pt(9)
 
-                c_lbl3 = case_p.add_run("Transformation & Outcome: ")
+                c_lbl3 = case_p.add_run("How AI Helped & Result: ")
                 c_lbl3.bold = True
                 c_lbl3.font.size = Pt(9)
-                c_val3 = case_p.add_run(case.get("transformation_step", "") + " → " + case.get("final_deliverable", ""))
+                c_val3 = case_p.add_run((case.get("ai_transformation") or case.get("transformation_step", "")) + " → " + case.get("final_deliverable", ""))
                 c_val3.font.size = Pt(9)
 
                 # 4. Data Governance & Security Matrix

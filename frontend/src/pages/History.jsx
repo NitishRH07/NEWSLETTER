@@ -123,7 +123,7 @@ export default function History() {
               </thead>
               <tbody>
                 {paged.map((nl) => {
-                  const tpl = nl.template_name || 'classic'
+                  const tpl = nl.template_name || 'modern'
                   return (
                     <tr key={nl.id}>
                       <td>
@@ -136,8 +136,8 @@ export default function History() {
                         <div className="date-secondary">{nl.pub_date || '—'}</div>
                       </td>
                       <td>
-                        <span className={`badge ${tpl === 'modern' ? 'badge-cyan' : 'badge-navy'}`}>
-                          {tpl === 'modern' ? 'MODERN INFOGRAPHIC' : 'CLASSIC CORP'}
+                        <span className="badge badge-cyan">
+                          HAL MRO EDITION
                         </span>
                       </td>
                       <td>
