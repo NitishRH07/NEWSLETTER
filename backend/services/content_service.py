@@ -10,6 +10,7 @@ from backend.content_generation.content_generator import ContentGenerator
 from backend.pdf_generator.pdf_creator import PDFCreator
 from backend.services.word_service import WordCreator
 from backend.services.openrouter_service import OpenRouterService
+from backend.services.image_service import ToolImageService
 from backend.database.db_manager import get_session
 from backend.database.models import Newsletter, ToolRecord, PublishedTool, NewsletterStatus
 from backend.config.settings import settings
@@ -25,6 +26,7 @@ class ContentService:
         self.pdf_creator = PDFCreator()
         self.word_creator = WordCreator()
         self.openrouter_service = OpenRouterService()
+        self.image_service = ToolImageService()
 
     async def get_next_issue_number(self) -> int:
         """Return the next sequential issue number."""
@@ -103,6 +105,15 @@ class ContentService:
                     "pricing_details": tool.get("pricing_details", "Visit website for current pricing details."),
                 }, tool)
             content["tool_number"] = idx
+            # Optional auto-generated PNG illustrations (gracefully skips if free-tier quota is 0)
+            if content.get("image_prompt_p1"):
+                img1 = await self.image_service.generate_image_b64(content["image_prompt_p1"])
+                if img1:
+                    content["image_p1_b64"] = img1
+            if pages_per_tool == 2 and content.get("image_prompt_p2"):
+                img2 = await self.image_service.generate_image_b64(content["image_prompt_p2"])
+                if img2:
+                    content["image_p2_b64"] = img2
             tools_content.append(content)
 
         if not tools_content:

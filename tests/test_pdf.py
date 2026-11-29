@@ -11,7 +11,7 @@ import pytest
 from backend.template_engine.html_renderer import HTMLRenderer
 from backend.pdf_generator.pdf_creator import PDFCreator
 from backend.content_generation.content_generator import ContentGenerator
-from backend.services.openrouter_service import DEFAULT_OPENROUTER_RANKINGS
+from backend.services.openrouter_service import DEFAULT_OPENROUTER_RANKINGS, DEFAULT_MARKET_SHARE
 
 
 SAMPLE_RAW_TOOL = {
@@ -65,18 +65,21 @@ def test_html_renderer_single_template():
             "pages_per_tool": 2,
             "openrouter_rankings": {
                 "period": "This Week",
-                "as_of_date": "Nov 29, 2026",
+                "as_of_date": "Nov 28, 2026",
                 "models": DEFAULT_OPENROUTER_RANKINGS,
+                "market_share": DEFAULT_MARKET_SHARE,
             },
         },
     )
     assert "ChatPDF" in html
+    assert 'class="kw-hl"' in html
     assert "How to Picture This Tool" in html
     assert "The Old Manual Way" in html
     assert "With This Tool" in html
+    assert "GEMINI IMAGE PROMPT" in html
     assert "AI World Pulse" in html
     assert "DeepSeek V4.1 Flash 1017" in html
-    assert "Aircraft Induction &amp; Inspection" in html or "Aircraft Induction" in html
+    assert "TOP MODELS SHARE BY MAKER" in html
     assert "PAGE 01 OF 03" in html
     assert "PAGE 03 OF 03" in html
 

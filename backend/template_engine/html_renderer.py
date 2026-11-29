@@ -1,6 +1,21 @@
 """Jinja2 HTML renderer for newsletter pages."""
 
+import re
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup, escape
+
+
+def highlight_kw(text: str) -> Markup:
+    """Escape HTML safely and turn **phrase** markers into highlighted spans."""
+    if not text:
+        return Markup("")
+    escaped = str(escape(str(text)))
+    highlighted = re.sub(
+        r"\*\*(.+?)\*\*",
+        r'<mark class="kw-hl">\1</mark>',
+        escaped,
+    )
+    return Markup(highlighted)
 
 
 class HTMLRenderer:
@@ -11,6 +26,7 @@ class HTMLRenderer:
             loader=FileSystemLoader(templates_dir),
             autoescape=select_autoescape(["html"]),
         )
+        self.env.filters["highlight_kw"] = highlight_kw
 
     def render_newsletter(
         self,

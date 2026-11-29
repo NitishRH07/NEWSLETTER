@@ -42,6 +42,19 @@
     print-color-adjust: exact;
   }
 
+  .kw-hl {
+    background: #FEF08A;
+    color: #0C2340;
+    font-weight: 800;
+    padding: 0 2.5px;
+    border-radius: 2px;
+  }
+
+  .hal-card .kw-hl {
+    background: #FDE047;
+    color: #0C2340;
+  }
+
   /* =====================================================================
      A4 PAGE SPECIFICATION (210mm x 297mm)
      ===================================================================== */
@@ -222,11 +235,11 @@
   }
 
   .tool-name-heading {
-    font-size: 16pt;
+    font-size: 21.5pt;
     font-weight: 900;
     color: var(--navy);
-    letter-spacing: -0.3px;
-    line-height: 1.1;
+    letter-spacing: -0.4px;
+    line-height: 1.05;
     text-transform: uppercase;
   }
 
@@ -368,15 +381,15 @@
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 1.2mm;
+    gap: 0.85mm;
   }
 
   .cap-list li {
-    font-size: 7.6pt;
+    font-size: 7.4pt;
     color: var(--text-dark);
-    line-height: 1.32;
+    line-height: 1.26;
     position: relative;
-    padding-left: 3mm;
+    padding-left: 2.8mm;
   }
 
   .cap-list li::before {
@@ -402,7 +415,66 @@
     display: flex;
     flex-direction: column;
     gap: 1mm;
+  }
+
+  /* Visual Illustration + Gemini Image Prompt Box */
+  .visual-prompt-card {
+    background: #f8fafc;
+    border: 1.2px dashed #0284c7;
+    border-radius: 5px;
+    padding: 1.4mm 1.8mm;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9mm;
     flex: 1 1 auto;
+  }
+
+  .vp-title {
+    font-size: 7.2pt;
+    font-weight: 800;
+    color: #0369a1;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .vp-visual-frame {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 0.9mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 11mm;
+  }
+
+  .vp-visual-frame img {
+    max-width: 100%;
+    max-height: 20mm;
+    object-fit: contain;
+    border-radius: 3px;
+  }
+
+  .vp-prompt-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 3px;
+    padding: 1mm 1.4mm;
+    font-size: 6.6pt;
+    line-height: 1.24;
+    color: #1e3a8a;
+  }
+
+  .vp-prompt-label {
+    font-weight: 800;
+    color: #0c2340;
+    font-size: 6.4pt;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.2mm;
   }
 
   .hal-card-header {
@@ -1102,7 +1174,7 @@
     background: linear-gradient(135deg, #09182c 0%, #102a49 100%);
     color: var(--white);
     border-radius: 6px;
-    padding: 3.2mm 4mm;
+    padding: 2.3mm 3.4mm;
     position: relative;
     z-index: 1;
     flex-shrink: 0;
@@ -1112,14 +1184,14 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 1.4mm;
+    margin-bottom: 1mm;
   }
 
   .pulse-title {
-    font-size: 11.5pt;
+    font-size: 10.5pt;
     font-weight: 900;
     color: #38bdf8;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.3px;
     text-transform: uppercase;
   }
 
@@ -1127,16 +1199,16 @@
     background: rgba(56, 189, 248, 0.16);
     border: 1px solid rgba(56, 189, 248, 0.45);
     color: #bae6fd;
-    font-size: 7.4pt;
+    font-size: 7pt;
     font-weight: 700;
-    padding: 2px 8px;
+    padding: 1.5px 7px;
     border-radius: 999px;
   }
 
   .pulse-explainer {
-    font-size: 8.1pt;
+    font-size: 7.6pt;
     color: #cbd5e1;
-    line-height: 1.38;
+    line-height: 1.32;
   }
 
   /* Visual Bar Graph Card */
@@ -1144,24 +1216,25 @@
     background: var(--white);
     border: 1.4px solid var(--border-grey);
     border-radius: 6px;
-    padding: 3.2mm 4mm;
+    padding: 2.2mm 3.2mm;
     position: relative;
     z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: 2.2mm;
+    gap: 1.5mm;
+    flex-shrink: 0;
   }
 
   .chart-header-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1.5px solid #e2e8f0;
-    padding-bottom: 1.4mm;
+    border-bottom: 1.2px solid #e2e8f0;
+    padding-bottom: 0.9mm;
   }
 
   .chart-axis-note {
-    font-size: 7.4pt;
+    font-size: 7pt;
     color: var(--text-muted);
     font-weight: 700;
   }
@@ -1169,18 +1242,18 @@
   .bar-chart-list {
     display: flex;
     flex-direction: column;
-    gap: 2.2mm;
+    gap: 1.4mm;
   }
 
   .bar-row {
     display: grid;
     grid-template-columns: 7mm 46mm 1fr 31mm;
     align-items: center;
-    gap: 2.4mm;
+    gap: 2.2mm;
   }
 
   .bar-rank {
-    font-size: 8pt;
+    font-size: 7.8pt;
     font-weight: 900;
     color: var(--navy);
     text-align: center;
@@ -1189,19 +1262,19 @@
   .bar-model-info {
     display: flex;
     align-items: center;
-    gap: 1.5mm;
+    gap: 1.4mm;
     overflow: hidden;
   }
 
   .legend-dot {
-    width: 3mm;
-    height: 3mm;
+    width: 2.8mm;
+    height: 2.8mm;
     border-radius: 2px;
     flex-shrink: 0;
   }
 
   .bar-model-name {
-    font-size: 8pt;
+    font-size: 7.8pt;
     font-weight: 800;
     color: var(--text-dark);
     white-space: nowrap;
@@ -1210,7 +1283,7 @@
   }
 
   .bar-track {
-    height: 5.5mm;
+    height: 4.5mm;
     background: #f1f5f9;
     border-radius: 3px;
     border: 1px solid #e2e8f0;
@@ -1262,6 +1335,51 @@
     border-top: 1px dashed #cbd5e1;
   }
 
+  /* Author Market Share Stacked Bar (#top-models) */
+  .share-card {
+    background: var(--white);
+    border: 1.2px solid var(--border-grey);
+    border-radius: 6px;
+    padding: 1.8mm 3mm;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1mm;
+    flex-shrink: 0;
+  }
+
+  .stacked-bar {
+    height: 4.5mm;
+    width: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    background: #e2e8f0;
+    border: 1px solid #cbd5e1;
+  }
+
+  .stacked-seg {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6.6pt;
+    font-weight: 800;
+    color: #ffffff;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .share-legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5mm 3.5mm;
+    font-size: 7.2pt;
+    color: var(--text-dark);
+    font-weight: 700;
+  }
+
   .legend-item {
     display: flex;
     align-items: center;
@@ -1276,19 +1394,19 @@
     background: var(--bg-light);
     border: 1.2px solid var(--border-grey);
     border-radius: 6px;
-    padding: 2.8mm 3.4mm;
+    padding: 2mm 3mm;
     position: relative;
     z-index: 1;
     flex: 1 1 auto;
     display: flex;
     flex-direction: column;
-    gap: 2mm;
+    gap: 1.2mm;
   }
 
   .mro-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 2mm 3mm;
+    gap: 1.1mm 2.5mm;
     flex: 1 1 auto;
     align-content: space-between;
   }
@@ -1296,12 +1414,12 @@
   .mro-dept-row {
     display: flex;
     align-items: center;
-    gap: 2mm;
+    gap: 1.8mm;
     background: var(--white);
     border: 1px solid #e2e8f0;
     border-radius: 4px;
-    padding: 1.7mm 2.4mm;
-    font-size: 7.9pt;
+    padding: 1.1mm 2mm;
+    font-size: 7.5pt;
   }
 
   .mro-dept-num {
@@ -1327,12 +1445,12 @@
     background: var(--navy-card);
     color: var(--white);
     border-radius: 5px;
-    padding: 2.2mm 3.2mm;
+    padding: 1.7mm 2.8mm;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 3mm;
-    font-size: 7.6pt;
+    gap: 2.5mm;
+    font-size: 7.3pt;
     position: relative;
     z-index: 1;
     flex-shrink: 0;
@@ -1411,21 +1529,21 @@
       <span class="analogy-icon">💡</span>
       <div class="analogy-text">
         <strong>How to Picture This Tool:</strong>
-        {{ tool.everyday_analogy or ("Think of " ~ tool.name ~ " like your smartphone's autocorrect, but for whole office memos, checklists, and manuals.") }}
+        {{ (tool.everyday_analogy or ("Think of " ~ tool.name ~ " like your smartphone's autocorrect, but for whole office memos, checklists, and manuals.")) | highlight_kw }}
       </div>
     </div>
 
-    <div class="tool-elevator-pitch">{{ tool.overview }}</div>
+    <div class="tool-elevator-pitch">{{ tool.overview | highlight_kw }}</div>
   </div>
 
   <!-- MAIN 3-COLUMN BALANCED GRID -->
   <div class="main-grid">
 
-    <!-- Column 1: Step 1 -> Step 2 -> Step 3 -->
+    <!-- Column 1: Step 1 -> Step 2 -> Step 3 + Visual/Prompt -->
     <div class="col-box">
       <div class="section-block">
         <div class="col-title"><span class="red-bar"></span><span class="step-seq">1</span> WHAT IT DOES</div>
-        <div class="text-block">{{ tool.what_it_does }}</div>
+        <div class="text-block">{{ tool.what_it_does | highlight_kw }}</div>
       </div>
 
       <div class="section-block">
@@ -1435,9 +1553,9 @@
           <li>
             {% if ':' in cap %}
               {% set parts = cap.split(':', 1) %}
-              <strong>{{ parts[0].strip() }}:</strong> {{ parts[1].strip() }}
+              <strong>{{ parts[0].strip() }}:</strong> {{ parts[1].strip() | highlight_kw }}
             {% else %}
-              {{ cap }}
+              {{ cap | highlight_kw }}
             {% endif %}
           </li>
           {% endfor %}
@@ -1449,9 +1567,43 @@
           <span>✈</span>
           <div class="hal-card-title"><span class="step-seq" style="background: var(--red);">3</span> USE IN HAL MRO</div>
         </div>
-        <div class="hal-card-body">{{ tool.hal_use_case }}</div>
+        <div class="hal-card-body">{{ tool.hal_use_case | highlight_kw }}</div>
         <div class="hal-example-badge">DAILY EXAMPLE</div>
-        <div class="hal-example-text">{{ tool.hal_example_workflow }}</div>
+        <div class="hal-example-text">{{ tool.hal_example_workflow | highlight_kw }}</div>
+      </div>
+
+      <!-- Visual Illustration + Gemini Image Prompt -->
+      <div class="visual-prompt-card">
+        <div class="vp-title">
+          <span>🎨 WORKFLOW VISUAL &amp; GEMINI IMAGE PROMPT</span>
+        </div>
+        <div class="vp-visual-frame">
+          {% if tool.image_p1_b64 %}
+            <img src="{{ tool.image_p1_b64 }}" alt="{{ tool.name }} Illustration">
+          {% else %}
+            <svg viewBox="0 0 260 44" width="100%" height="34" xmlns="http://www.w3.org/2000/svg" aria-label="Plain English Workflow Illustration">
+              <rect x="4" y="4" width="68" height="36" rx="5" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/>
+              <text x="38" y="20" text-anchor="middle" font-size="12">📄📚</text>
+              <text x="38" y="34" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#991B1B">Long Booklet</text>
+              <path d="M 76 22 L 91 22" stroke="#0C2340" stroke-width="2"/>
+              <polygon points="89,18 96,22 89,26" fill="#0C2340"/>
+              <rect x="98" y="3" width="64" height="38" rx="6" fill="#0C2340"/>
+              <text x="130" y="19" text-anchor="middle" font-size="13">✨🤖</text>
+              <text x="130" y="34" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#FDE047">Ask Plainly</text>
+              <path d="M 164 22 L 179 22" stroke="#0C2340" stroke-width="2"/>
+              <polygon points="177,18 184,22 177,26" fill="#0C2340"/>
+              <rect x="186" y="4" width="70" height="36" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/>
+              <text x="221" y="20" text-anchor="middle" font-size="12">✅📋</text>
+              <text x="221" y="34" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#166534">Tidy Checklist</text>
+            </svg>
+          {% endif %}
+        </div>
+        {% if tool.image_prompt_p1 %}
+        <div class="vp-prompt-box">
+          <span class="vp-prompt-label">Paste in Gemini (gemini.google.com) to make a custom image:</span>
+          "{{ tool.image_prompt_p1 }}"
+        </div>
+        {% endif %}
       </div>
     </div>
 
@@ -1462,11 +1614,11 @@
         <div class="ba-stack">
           <div class="ba-box pain">
             <div class="ba-header">🛑 The Old Manual Way</div>
-            <div class="ba-body">{{ (tool.before_and_after and tool.before_and_after.pain_before) or "Hours of reading long booklets and typing lists by hand." }}</div>
+            <div class="ba-body">{{ ((tool.before_and_after and tool.before_and_after.pain_before) or "Hours of reading long booklets and typing lists by hand.") | highlight_kw }}</div>
           </div>
           <div class="ba-box relief">
             <div class="ba-header">🟢 With This Tool</div>
-            <div class="ba-body">{{ (tool.before_and_after and tool.before_and_after.relief_after) or "Ask in everyday words and get a neat checklist in under 60 seconds." }}</div>
+            <div class="ba-body">{{ ((tool.before_and_after and tool.before_and_after.relief_after) or "Ask in everyday words and get a neat checklist in under 60 seconds.") | highlight_kw }}</div>
           </div>
         </div>
       </div>
@@ -1713,12 +1865,41 @@
         <div class="col-title"><span class="red-bar"></span><span class="step-seq">3</span> REAL MRO WORKPLACE STORY</div>
         <div class="case-study-card">
           <div class="case-title">🎯 {{ tool.page_2_dossier.case_study.title }}</div>
-          <div class="case-row"><strong>The Problem:</strong> {{ tool.page_2_dossier.case_study.context }}</div>
-          <div class="case-row"><strong>What They Used:</strong> {{ tool.page_2_dossier.case_study.input_sample }}</div>
-          <div class="case-row"><strong>How AI Helped:</strong> {{ tool.page_2_dossier.case_study.ai_transformation }}</div>
+          <div class="case-row"><strong>The Problem:</strong> {{ tool.page_2_dossier.case_study.context | highlight_kw }}</div>
+          <div class="case-row"><strong>What They Used:</strong> {{ tool.page_2_dossier.case_study.input_sample | highlight_kw }}</div>
+          <div class="case-row"><strong>How AI Helped:</strong> {{ tool.page_2_dossier.case_study.ai_transformation | highlight_kw }}</div>
           <div class="case-deliverable">
-            <strong>Final Result:</strong> {{ tool.page_2_dossier.case_study.final_deliverable }}
+            <strong>Final Result:</strong> {{ tool.page_2_dossier.case_study.final_deliverable | highlight_kw }}
           </div>
+        </div>
+
+        <!-- Story Visual + Gemini Image Prompt -->
+        <div class="visual-prompt-card" style="margin-top: 1mm;">
+          <div class="vp-title">
+            <span>🎨 STORY VISUAL &amp; GEMINI IMAGE PROMPT</span>
+          </div>
+          <div class="vp-visual-frame">
+            {% if tool.image_p2_b64 %}
+              <img src="{{ tool.image_p2_b64 }}" alt="{{ tool.name }} Workplace Story Visual">
+            {% else %}
+              <svg viewBox="0 0 280 54" width="100%" height="44" xmlns="http://www.w3.org/2000/svg" aria-label="Before vs After MRO Story Visual">
+                <rect x="4" y="4" width="116" height="46" rx="5" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/>
+                <text x="62" y="23" text-anchor="middle" font-size="13">🗂️📄😫</text>
+                <text x="62" y="39" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#991B1B">BEFORE: 4 hrs Manual Work</text>
+                <path d="M 124 27 L 148 27" stroke="#0C2340" stroke-width="2.2"/>
+                <polygon points="146,23 154,27 146,31" fill="#0C2340"/>
+                <rect x="158" y="4" width="118" height="46" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/>
+                <text x="217" y="23" text-anchor="middle" font-size="13">📊✅😊</text>
+                <text x="217" y="39" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#166534">AFTER: 4 min Clean Table</text>
+              </svg>
+            {% endif %}
+          </div>
+          {% if tool.image_prompt_p2 %}
+          <div class="vp-prompt-box">
+            <span class="vp-prompt-label">Paste in Gemini (gemini.google.com) to generate story photo:</span>
+            "{{ tool.image_prompt_p2 }}"
+          </div>
+          {% endif %}
         </div>
       </div>
     </div>
@@ -1860,19 +2041,44 @@
   <!-- PULSE INTRO BANNER -->
   <div class="pulse-hero">
     <div class="pulse-top-row">
-      <div class="pulse-title">📊 AI World Pulse · Top AI Engines by Weekly Usage</div>
-      <span class="pulse-period-pill">OpenRouter.ai Leaderboard · {{ issue.openrouter_rankings.period | default('This Week') }} ({{ issue.openrouter_rankings.as_of_date }})</span>
+      <div class="pulse-title">📊 AI World Pulse · Top AI Models &amp; Weekly Leaderboard</div>
+      <span class="pulse-period-pill">OpenRouter.ai Live · {{ issue.openrouter_rankings.period | default('This Week') }} (Data: {{ issue.openrouter_rankings.as_of_date }})</span>
     </div>
     <div class="pulse-explainer">
-      <strong>How to read this graph:</strong> Longer colored bars mean more people and teams worldwide used that AI engine this week. Usage is measured in <em>trillions (T) of text pieces ("tokens")</em> processed globally.
+      <strong>How to read these graphs:</strong> The first bar shows which AI makers hold the largest global request share (#top-models). The 10-row bar chart below shows which specific AI models processed the most text ("tokens", in trillions) this week (#leaderboard-table).
     </div>
   </div>
 
-  <!-- VISUAL HORIZONTAL BAR CHART WITH LEGEND -->
+  <!-- TOP MODELS: AUTHOR MARKET SHARE STACKED BAR (#top-models) -->
+  {% if issue.openrouter_rankings.market_share %}
+  <div class="share-card">
+    <div class="chart-header-row" style="padding-bottom: 1mm;">
+      <div class="col-title" style="border-bottom: none; padding-bottom: 0;"><span class="red-bar"></span> TOP MODELS SHARE BY MAKER (OPENROUTER #TOP-MODELS)</div>
+      <div class="chart-axis-note">Global Share of AI Requests</div>
+    </div>
+    <div class="stacked-bar">
+      {% for s in issue.openrouter_rankings.market_share[:10] %}
+      <div class="stacked-seg" style="width: {{ s.share_val }}%; background: {{ s.color }};" title="{{ s.author }}: {{ s.share }}">
+        {% if s.share_val >= 10 %}{{ s.author }} {{ s.share }}{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="share-legend-row">
+      {% for s in issue.openrouter_rankings.market_share[:10] %}
+      <span style="display: inline-flex; align-items: center; gap: 1.2mm;">
+        <span class="legend-dot" style="background: {{ s.color }};"></span>
+        <span>{{ s.author }} ({{ s.share }})</span>
+      </span>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- VISUAL HORIZONTAL BAR CHART WITH LEGEND (#leaderboard-table) -->
   <div class="chart-card">
     <div class="chart-header-row">
-      <div class="col-title" style="border-bottom: none; padding-bottom: 0;"><span class="red-bar"></span> TOP 10 GLOBAL AI ENGINES — WEEKLY VOLUME BAR GRAPH</div>
-      <div class="chart-axis-note">Bar Length = Trillions of Tokens Processed · Green/Red = Weekly Change</div>
+      <div class="col-title" style="border-bottom: none; padding-bottom: 0;"><span class="red-bar"></span> LLM LEADERBOARD — TOP 10 BY WEEKLY TOKENS (#LEADERBOARD-TABLE)</div>
+      <div class="chart-axis-note">Bar Length = Trillions of Tokens · % = Weekly Change</div>
     </div>
 
     <div class="bar-chart-list">

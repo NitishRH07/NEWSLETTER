@@ -78,6 +78,13 @@ When describing "where it helps", reference these real HAL MRO departments:
    - Do NOT repeat the same benefits across key_features, where_it_helps, and hal_use_case.
    - Each piece of content should add NEW value the reader hasn't seen yet.
 
+8. HIGHLIGHT MAIN WORDS FOR EASY SCANNING:
+   - In "overview", "what_it_does", "before_and_after", "hal_use_case", and "case_study", wrap 2 to 3 of the most important plain-English action phrases or time/value words in double asterisks like **upload any public manual** or **saves 2 hours every week** so busy shop-floor readers can scan the key takeaway instantly. Do NOT overuse bolding (max 3 short phrases per field).
+
+9. GEMINI IMAGE PROMPTS (NON-CLASSIFIED, WORKPLACE SAFE):
+   - Provide two ready-to-paste prompts ("image_prompt_p1" and "image_prompt_p2") that an employee can paste directly into Gemini (gemini.google.com) to generate friendly visual illustrations for Page 1 and Page 2.
+   - Keep image prompts strictly unclassified (generic workshop office, tablet, checklist, spreadsheet—NO military fighter jets or defense identifiers).
+
 ## STRICT SECURITY & CLASSIFICATION RULES (CRITICAL)
 - NEVER mention specific military defense aircraft, helicopter, or missile programs
   (e.g., DO NOT mention LCA Tejas, Su-30MKI, ALH Dhruv, LCH Prachand, HTT-40, Astra, etc.).
@@ -171,8 +178,10 @@ When describing "where it helps", reference these real HAL MRO departments:
     "learning_curve": "Zero (No coding required, works like a standard search box)"
   }},
   "practical_applications": "<2-3 sentence overview of simple everyday tasks this tool solves for HAL MRO staff — unique content, not repeated from above>",
-  "hal_use_case": "<2-3 sentence safe MRO workplace scenario for HAL employees (NO defense program names)>",
+  "hal_use_case": "<2-3 sentence safe MRO workplace scenario for HAL employees with **2 highlighted key phrases** (NO defense program names)>",
   "hal_example_workflow": "<1 sentence simple task example e.g. Converting a 30-page tool manual into a 1-page daily inspection checklist>",
+  "image_prompt_p1": "<Ready-to-paste Gemini image prompt (1-2 sentences) describing a friendly flat-style illustration of a maintenance supervisor using this tool on a tablet or desktop in a clean bright workshop office, navy & sky-blue palette, no text labels>",
+  "image_prompt_p2": "<Ready-to-paste Gemini image prompt (1-2 sentences) describing a before-and-after split visual illustration of the MRO workplace story (left: messy paper stack, right: calm organized digital checklist on screen), bright modern corporate style, no classified aircraft>",
   "adaptive_workflow": {{
     "label": "60-SECOND QUICK TRYOUT (COPY & PASTE TODAY)",
     "standard_title": "EVERYDAY 60-SECOND TRYOUT PROMPT",

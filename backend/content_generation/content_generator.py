@@ -84,15 +84,15 @@ class ContentGenerator:
                 elif field == "category":
                     content["category"] = category
                 elif field == "overview":
-                    content["overview"] = f"{tool_name} is a friendly workplace AI helper that takes the routine work out of daily {category.lower()} tasks, giving you more time to focus on what matters."
+                    content["overview"] = f"{tool_name} is a **friendly workplace AI helper** that takes the routine typing out of daily {category.lower()} tasks, giving you **more time for hands-on work**."
                 elif field == "what_it_does":
-                    content["what_it_does"] = f"{tool_name} helps employees draft letters, organize messy lists, summarize lengthy booklets, and answer questions instantly in plain words."
+                    content["what_it_does"] = f"{tool_name} helps employees **draft clear memos**, **organize messy lists**, summarize lengthy booklets, and **answer questions in plain words**."
                 elif field == "how_it_works":
                     content["how_it_works"] = f"Open {tool_name} in your web browser, drop in your notes or documents, type what you need in everyday language, and get a clean result in seconds."
                 elif field == "practical_applications":
                     content["practical_applications"] = "Practical applications include drafting routine memos, organizing vendor quotations into clean comparison tables, summarizing equipment manuals into daily checklists, and preparing shift handover summaries."
                 elif field == "hal_use_case":
-                    content["hal_use_case"] = f"Employees across MRO operations, stores, planning, and administrative divisions can leverage {tool_name} to standardize equipment logs, summarize supplier guidelines, and compile monthly review packets."
+                    content["hal_use_case"] = f"Employees across MRO operations, stores, planning, and administrative divisions can use {tool_name} to **standardize equipment logs**, **summarize supplier guidelines**, and compile monthly review packets."
                 elif field == "hal_example_workflow":
                     content["hal_example_workflow"] = "Converting a 30-page equipment manual into a 1-page daily inspection checklist."
                 elif field == "website":
@@ -109,14 +109,28 @@ class ContentGenerator:
 
         # Everyday Analogy
         if not content.get("everyday_analogy"):
-            content["everyday_analogy"] = f"Think of {tool_name} like your smartphone's autocorrect, but for whole office memos, spreadsheets, and equipment checklists."
+            content["everyday_analogy"] = f"Think of {tool_name} like your smartphone's autocorrect, but for **whole office memos, spreadsheets, and equipment checklists**."
+
+        # Gemini Image Prompts (Page 1 & Page 2 visual slots)
+        if not content.get("image_prompt_p1"):
+            content["image_prompt_p1"] = (
+                f"Create a clean flat vector illustration showing an MRO maintenance supervisor in a bright modern workshop office "
+                f"using {tool_name} on a tablet to turn a thick equipment booklet into a tidy 3-step digital checklist, "
+                f"navy blue and sky-blue colors, white background, no text."
+            )
+        if not content.get("image_prompt_p2"):
+            content["image_prompt_p2"] = (
+                f"Create a clean split-screen corporate illustration: left side shows a worried stores clerk surrounded by messy paper quotes; "
+                f"right side shows the same clerk smiling at one neat comparison table created with {tool_name}, "
+                f"soft green and navy tones, flat modern style, no text."
+            )
 
         # Before & After
         bna = content.get("before_and_after")
         if not isinstance(bna, dict):
             bna = {}
-        bna.setdefault("pain_before", "Spending 2 to 3 hours manually reading, copying, and reformatting notes between different documents and spreadsheets.")
-        bna.setdefault("relief_after", f"With {tool_name}, ask what you need in plain words and receive a clean, finished draft in under 60 seconds.")
+        bna.setdefault("pain_before", "Spending **2 to 3 hours** manually reading, copying, and reformatting notes between documents and spreadsheets.")
+        bna.setdefault("relief_after", f"With {tool_name}, ask in plain words and receive a **clean finished draft in under 60 seconds**.")
         content["before_and_after"] = bna
 
         # MRO departments applicable
