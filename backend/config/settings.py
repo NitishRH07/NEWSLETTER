@@ -1,12 +1,13 @@
 """Application settings loaded from config/.env via pydantic-settings."""
 
 from pydantic_settings import BaseSettings
-from pathlib import Path
 
 
 class Settings(BaseSettings):
     # AI / Search
     gemini_api_key: str = ""
+    openrouter_api_key: str = ""
+    groq_api_key: str = ""
     search_api_key: str = ""
     search_engine: str = "duckduckgo"
 

@@ -23,3 +23,19 @@ async def test_verifier_invalid_website():
     # Test non-existent domain
     is_live = await verifier.verify_website("https://thisdomaindoesnotexist123456789xyz.org")
     assert is_live is False
+
+
+@pytest.mark.asyncio
+async def test_discover_tools_never_returns_empty(monkeypatch):
+    from backend.research.tool_researcher import ToolResearcher, CURATED_AI_TOOLS
+
+    researcher = ToolResearcher()
+
+    async def fail_gemini(_prompt):
+        raise RuntimeError("400 User location is not supported for the API use.")
+
+    monkeypatch.setattr(researcher.gemini, "generate", fail_gemini)
+    all_names = [t["name"] for t in CURATED_AI_TOOLS]
+    tools = await researcher.discover_tools(count=3, exclude_names=all_names)
+    assert len(tools) == 3
+    assert len({t["name"] for t in tools}) == 3

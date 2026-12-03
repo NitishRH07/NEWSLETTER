@@ -316,12 +316,14 @@ class ContentGenerator:
         ia.setdefault("setup_instructions", f"Open {content['website_display'] or tool_name}, sign in with an approved account, and start with an unclassified sample.")
         p2["integration_architecture"] = ia
 
+        # Case Study (honor curated tool-specific case study if available)
         cs = p2.get("case_study") if isinstance(p2.get("case_study"), dict) else {}
-        cs.setdefault("title", f"How an MRO Team Used {tool_name} in {dept_rotations[rot_idx][0]['title']}")
-        cs.setdefault("context", f"Staff spent **hours manually organizing {cat_lower}** before weekly review meetings.")
-        cs.setdefault("input_sample", f"Unclassified daily notes and standard reference guidelines fed into {tool_name}.")
-        cs.setdefault("ai_transformation", f"{tool_name} **structured the messy details in under 3 minutes** under supervisor oversight.")
-        cs.setdefault("final_deliverable", f"A **clean, verified brief** ready for section review.")
+        tool_cs = tool_data.get("case_study") if isinstance(tool_data.get("case_study"), dict) else {}
+        cs.setdefault("title", tool_cs.get("title") or f"How an MRO Team Used {tool_name} in {dept_rotations[rot_idx][0]['title']}")
+        cs.setdefault("context", tool_cs.get("context") or f"Staff spent **hours manually organizing {cat_lower}** before weekly review meetings.")
+        cs.setdefault("input_sample", tool_cs.get("input_sample") or f"Unclassified daily notes and standard reference guidelines fed into {tool_name}.")
+        cs.setdefault("ai_transformation", tool_cs.get("ai_transformation") or f"{tool_name} **structured the messy details in under 3 minutes** under supervisor oversight.")
+        cs.setdefault("final_deliverable", tool_cs.get("final_deliverable") or f"A **clean, verified brief** ready for section review.")
         p2["case_study"] = cs
 
         qp = p2.get("quick_prompts_3")
