@@ -11,6 +11,7 @@ from backend.pdf_generator.pdf_creator import PDFCreator
 from backend.services.word_service import WordCreator
 from backend.services.openrouter_service import OpenRouterService
 from backend.services.image_service import ToolImageService
+from backend.research.tool_researcher import MRO_NEWSLETTER_THEMES
 from backend.database.db_manager import get_session
 from backend.database.models import Newsletter, ToolRecord, PublishedTool, NewsletterStatus
 from backend.config.settings import settings
@@ -77,6 +78,7 @@ class ContentService:
             "pub_date": pub_date,
             "title": settings.hal_newsletter_title,
             "pages_per_tool": pages_per_tool,
+            "mro_themes": MRO_NEWSLETTER_THEMES,
         }
 
         # Retrieve OpenRouter weekly model rankings for the visual pulse chart
@@ -93,17 +95,24 @@ class ContentService:
                 content = await self.generator.generate_tool_content(
                     tool,
                     custom_focus=custom_focus,
+                    issue_number=issue_number,
+                    tool_index=idx,
                 )
             except Exception as exc:
                 logger.warning("Gemini generation failed for %r: %s — using structured fallback", tool.get("name"), exc)
-                content = self.generator._validate_and_patch({
-                    "name": tool.get("name", "AI Tool"),
-                    "category": tool.get("category", "Workplace Productivity"),
-                    "overview": tool.get("description", f"{tool.get('name')} is an intuitive AI assistant designed to streamline everyday MRO workflows."),
-                    "website": tool.get("website", ""),
-                    "pricing_tier": tool.get("pricing_tier", "Freemium"),
-                    "pricing_details": tool.get("pricing_details", "Visit website for current pricing details."),
-                }, tool)
+                content = self.generator._validate_and_patch(
+                    {
+                        "name": tool.get("name", "AI Tool"),
+                        "category": tool.get("category", "Workplace Productivity"),
+                        "overview": tool.get("description", f"{tool.get('name')} helps streamline everyday MRO workflows."),
+                        "website": tool.get("website", ""),
+                        "pricing_tier": tool.get("pricing_tier", "Freemium"),
+                        "pricing_details": tool.get("pricing_details", "Visit website for current pricing details."),
+                    },
+                    tool,
+                    issue_number=issue_number,
+                    tool_index=idx,
+                )
             content["tool_number"] = idx
             # Optional auto-generated PNG illustrations (gracefully skips if free-tier quota is 0)
             if content.get("image_prompt_p1"):

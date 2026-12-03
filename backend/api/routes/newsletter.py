@@ -15,6 +15,7 @@ from backend.database.models import Newsletter, ToolRecord, NewsletterStatus, Pu
 from backend.services.research_service import ResearchService
 from backend.services.content_service import ContentService
 from backend.services.openrouter_service import OpenRouterService
+from backend.research.tool_researcher import MRO_NEWSLETTER_THEMES
 from backend.content_generation.content_generator import ContentGenerator
 from backend.pdf_generator.pdf_creator import PDFCreator
 from backend.template_engine.html_renderer import HTMLRenderer
@@ -272,6 +273,7 @@ async def preview_newsletter(newsletter_id: int):
             "pub_date": newsletter.pub_date,
             "title": settings.hal_newsletter_title,
             "pages_per_tool": getattr(newsletter, "pages_per_tool", 1) or 1,
+            "mro_themes": MRO_NEWSLETTER_THEMES,
         }
         try:
             issue_info["openrouter_rankings"] = await OpenRouterService().get_weekly_rankings()
@@ -344,12 +346,16 @@ async def regenerate_tool(newsletter_id: int, tool_num: int):
         old_content = json.loads(tool_rec.content_json) if tool_rec.content_json else {}
 
     generator = ContentGenerator()
-    new_content = await generator.generate_tool_content({
-        "name": tool_rec.name,
-        "category": tool_rec.category,
-        "website": tool_rec.website,
-        "research_data": old_content.get("research_data", ""),
-    })
+    new_content = await generator.generate_tool_content(
+        {
+            "name": tool_rec.name,
+            "category": tool_rec.category,
+            "website": tool_rec.website,
+            "research_data": old_content.get("research_data", ""),
+        },
+        issue_number=newsletter_id,
+        tool_index=tool_num,
+    )
     new_content["tool_number"] = tool_num
 
     async with get_session() as session:
@@ -376,7 +382,13 @@ async def regenerate_tool(newsletter_id: int, tool_num: int):
                 "week_label": newsletter.week_label,
                 "pub_date": newsletter.pub_date,
                 "title": settings.hal_newsletter_title,
+                "pages_per_tool": getattr(newsletter, "pages_per_tool", 1) or 1,
+                "mro_themes": MRO_NEWSLETTER_THEMES,
             }
+            try:
+                issue_info["openrouter_rankings"] = await OpenRouterService().get_weekly_rankings()
+            except Exception:
+                pass
             pdf_creator = PDFCreator()
             await pdf_creator.generate_pdf(tools_data, issue_info, newsletter.pdf_path, template_name="modern")
 
@@ -423,6 +435,7 @@ async def download_newsletter(newsletter_id: int):
                 "pub_date": newsletter.pub_date,
                 "title": settings.hal_newsletter_title,
                 "pages_per_tool": getattr(newsletter, "pages_per_tool", 1) or 1,
+                "mro_themes": MRO_NEWSLETTER_THEMES,
             }
             try:
                 issue_info["openrouter_rankings"] = await OpenRouterService().get_weekly_rankings()
@@ -477,6 +490,7 @@ async def download_newsletter_word(newsletter_id: int):
             "pub_date": newsletter.pub_date,
             "title": settings.hal_newsletter_title,
             "pages_per_tool": getattr(newsletter, "pages_per_tool", 1) or 1,
+            "mro_themes": MRO_NEWSLETTER_THEMES,
         }
 
         wc = WordCreator()

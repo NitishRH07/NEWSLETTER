@@ -26,6 +26,9 @@
     --red-text:    #B91C1C;
     --blue-bg:     #EFF6FF;
     --blue-border: #BFDBFE;
+    --purple-bg:   #F5F3FF;
+    --purple-border:#DDD6FE;
+    --purple-text: #5B21B6;
     --white:       #FFFFFF;
     --text-dark:   #1E293B;
     --text-muted:  #475569;
@@ -40,6 +43,13 @@
     background: #eef2f7;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+
+  /* Justified text alignment for clean publication paragraphs */
+  .justify-text {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
   }
 
   .kw-hl {
@@ -194,17 +204,17 @@
   }
 
   /* =====================================================================
-     HERO: TOOL IDENTITY + EVERYDAY ANALOGY
+     HERO: BIG BOLD TOOL NAME + ANALOGY
      ===================================================================== */
   .hero-card {
     background: var(--white);
     border: 1.2px solid var(--border-grey);
     border-left: 4.5px solid var(--navy);
     border-radius: 5px;
-    padding: 2.1mm 3.2mm;
+    padding: 2mm 3.2mm;
     display: flex;
     flex-direction: column;
-    gap: 1.4mm;
+    gap: 1.3mm;
     position: relative;
     z-index: 1;
     flex-shrink: 0;
@@ -274,7 +284,7 @@
     background: var(--amber-bg);
     border: 1px solid var(--amber-border);
     border-radius: 4px;
-    padding: 1.8mm 2.8mm;
+    padding: 1.5mm 2.6mm;
   }
 
   .analogy-icon {
@@ -284,9 +294,10 @@
   }
 
   .analogy-text {
-    font-size: 8.3pt;
+    font-size: 8.2pt;
     color: var(--amber-text);
-    line-height: 1.35;
+    line-height: 1.34;
+    flex: 1;
   }
 
   .analogy-text strong {
@@ -294,18 +305,18 @@
   }
 
   .tool-elevator-pitch {
-    font-size: 8.5pt;
+    font-size: 8.4pt;
     color: #334155;
-    line-height: 1.38;
+    line-height: 1.36;
   }
 
   /* =====================================================================
-     PAGE 1: 3-COLUMN BALANCED GRID (NO EMPTY MIDDLE GAPS!)
+     PAGE 1: 3-COLUMN BALANCED GRID
      ===================================================================== */
   .main-grid {
     display: grid;
-    grid-template-columns: 33fr 37fr 30fr;
-    gap: 2.8mm;
+    grid-template-columns: 33fr 36fr 31fr;
+    gap: 2.6mm;
     flex: 1 1 auto;
     align-items: stretch;
     position: relative;
@@ -337,14 +348,14 @@
   }
 
   .col-title {
-    font-size: 8.1pt;
+    font-size: 8pt;
     font-weight: 800;
     color: var(--navy);
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.35px;
     display: flex;
     align-items: center;
-    gap: 1.5mm;
+    gap: 1.4mm;
     border-bottom: 1px solid #e2e8f0;
     padding-bottom: 0.8mm;
   }
@@ -361,11 +372,11 @@
   .step-seq {
     background: var(--navy);
     color: var(--white);
-    font-size: 6.8pt;
+    font-size: 6.7pt;
     font-weight: 800;
     padding: 0.5px 4.5px;
     border-radius: 2px;
-    margin-right: 0.5mm;
+    margin-right: 0.4mm;
   }
 
   .text-block {
@@ -381,13 +392,13 @@
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.85mm;
+    gap: 1mm;
   }
 
   .cap-list li {
-    font-size: 7.4pt;
+    font-size: 7.5pt;
     color: var(--text-dark);
-    line-height: 1.26;
+    line-height: 1.28;
     position: relative;
     padding-left: 2.8mm;
   }
@@ -415,66 +426,7 @@
     display: flex;
     flex-direction: column;
     gap: 1mm;
-  }
-
-  /* Visual Illustration + Gemini Image Prompt Box */
-  .visual-prompt-card {
-    background: #f8fafc;
-    border: 1.2px dashed #0284c7;
-    border-radius: 5px;
-    padding: 1.4mm 1.8mm;
-    display: flex;
-    flex-direction: column;
-    gap: 0.9mm;
     flex: 1 1 auto;
-  }
-
-  .vp-title {
-    font-size: 7.2pt;
-    font-weight: 800;
-    color: #0369a1;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .vp-visual-frame {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 4px;
-    padding: 0.9mm;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 11mm;
-  }
-
-  .vp-visual-frame img {
-    max-width: 100%;
-    max-height: 20mm;
-    object-fit: contain;
-    border-radius: 3px;
-  }
-
-  .vp-prompt-box {
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    border-radius: 3px;
-    padding: 1mm 1.4mm;
-    font-size: 6.6pt;
-    line-height: 1.24;
-    color: #1e3a8a;
-  }
-
-  .vp-prompt-label {
-    font-weight: 800;
-    color: #0c2340;
-    font-size: 6.4pt;
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 0.2mm;
   }
 
   .hal-card-header {
@@ -494,7 +446,7 @@
   .hal-card-body {
     font-size: 7.6pt;
     color: #e2e8f0;
-    line-height: 1.32;
+    line-height: 1.34;
   }
 
   .hal-example-badge {
@@ -507,12 +459,119 @@
     display: inline-block;
     align-self: flex-start;
     text-transform: uppercase;
+    margin-top: 0.4mm;
   }
 
   .hal-example-text {
-    font-size: 7.3pt;
+    font-size: 7.4pt;
     color: #cbd5e1;
-    line-height: 1.3;
+    line-height: 1.32;
+  }
+
+  /* Quick Fit & Watch-Outs (Column 3 Top — Zero Repetition with Section 5) */
+  .fit-card {
+    background: var(--white);
+    border: 1.2px solid var(--border-grey);
+    border-radius: 5px;
+    padding: 1.8mm 2.2mm;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2mm;
+  }
+
+  .fit-row {
+    border-radius: 4px;
+    padding: 1.2mm 1.8mm;
+    font-size: 7.3pt;
+    line-height: 1.28;
+  }
+
+  .fit-row.good {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+  }
+
+  .fit-row.notfor {
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+  }
+
+  .fit-row.warn {
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-border);
+  }
+
+  .fit-row.prep {
+    background: var(--blue-bg);
+    border: 1px solid var(--blue-border);
+  }
+
+  .fit-lbl {
+    font-weight: 800;
+    font-size: 6.7pt;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.3mm;
+  }
+
+  .fit-row.good .fit-lbl { color: var(--green-text); }
+  .fit-row.notfor .fit-lbl { color: var(--red-text); }
+  .fit-row.warn .fit-lbl { color: var(--amber-text); }
+  .fit-row.prep .fit-lbl { color: #1e40af; }
+
+  /* Visual Illustration + Gemini Image Prompt Box */
+  .visual-prompt-card {
+    background: #f8fafc;
+    border: 1.2px dashed #0284c7;
+    border-radius: 5px;
+    padding: 1.5mm 1.8mm;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9mm;
+  }
+
+  .vp-title {
+    font-size: 7pt;
+    font-weight: 800;
+    color: #0369a1;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .vp-visual-frame {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 0.8mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .vp-visual-frame img {
+    max-width: 100%;
+    max-height: 19mm;
+    object-fit: contain;
+    border-radius: 3px;
+  }
+
+  .vp-prompt-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 3px;
+    padding: 1mm 1.3mm;
+    font-size: 6.7pt;
+    line-height: 1.26;
+    color: #1e3a8a;
+  }
+
+  .vp-prompt-label {
+    font-weight: 800;
+    color: #0c2340;
+    font-size: 6.4pt;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.2mm;
   }
 
   /* Before & After Boxes */
@@ -549,7 +608,7 @@
 
   .ba-body {
     font-size: 7.5pt;
-    line-height: 1.3;
+    line-height: 1.32;
     color: var(--text-dark);
   }
 
@@ -578,7 +637,7 @@
 
   .timeline-num {
     position: absolute;
-    left: -6.8mm;
+    left: -6.5mm;
     top: 0;
     width: 5.8mm;
     height: 5.8mm;
@@ -620,7 +679,7 @@
     background: var(--bg-light);
     border: 1px solid #e2e8f0;
     border-radius: 4px;
-    padding: 1.3mm 2mm;
+    padding: 1.3mm 1.9mm;
   }
 
   .help-icon {
@@ -630,107 +689,16 @@
   }
 
   .help-title {
-    font-size: 7.7pt;
+    font-size: 7.6pt;
     font-weight: 800;
     color: var(--navy);
     margin-bottom: 0.2mm;
   }
 
   .help-text {
-    font-size: 7.3pt;
+    font-size: 7.2pt;
     color: var(--text-muted);
     line-height: 1.28;
-  }
-
-  /* Column 3: Visual Flow + Impact */
-  .snapshot-card {
-    border: 1.2px solid var(--border-grey);
-    border-radius: 5px;
-    padding: 1.8mm 2.2mm;
-    background: var(--white);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 0.9mm;
-  }
-
-  .snapshot-flow {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.6mm;
-    width: 100%;
-  }
-
-  .flow-badge {
-    background: var(--navy);
-    color: var(--white);
-    font-size: 6.4pt;
-    font-weight: 800;
-    padding: 1px 7px;
-    border-radius: 3px;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-  }
-
-  .flow-icon-circle {
-    width: 8mm;
-    height: 8mm;
-    border: 1.5px solid var(--navy);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10pt;
-    background: var(--bg-light);
-  }
-
-  .flow-label {
-    font-size: 7.8pt;
-    font-weight: 800;
-    color: var(--navy);
-    line-height: 1.15;
-  }
-
-  .flow-subdesc {
-    font-size: 7.1pt;
-    color: var(--text-muted);
-    line-height: 1.25;
-  }
-
-  .flow-arrow {
-    font-size: 8.5pt;
-    color: var(--red);
-    line-height: 1;
-  }
-
-  .snapshot-advantage-card {
-    background: var(--blue-bg);
-    border: 1px solid var(--blue-border);
-    border-radius: 4px;
-    padding: 1.6mm 2mm;
-    width: 100%;
-    text-align: left;
-  }
-
-  .advantage-badge {
-    display: inline-block;
-    background: #1d4ed8;
-    color: var(--white);
-    font-size: 6.2pt;
-    font-weight: 800;
-    padding: 1px 5px;
-    border-radius: 2px;
-    text-transform: uppercase;
-    margin-bottom: 0.5mm;
-  }
-
-  .advantage-text {
-    font-size: 7.4pt;
-    color: #1e3a8a;
-    line-height: 1.32;
-    font-weight: 600;
   }
 
   /* Impact Card */
@@ -738,36 +706,36 @@
     background: var(--green-bg);
     border: 1.2px solid var(--green-border);
     border-radius: 5px;
-    padding: 2.2mm 2.5mm;
+    padding: 1.8mm 2.2mm;
     display: flex;
     flex-direction: column;
-    gap: 1.6mm;
+    gap: 1.2mm;
     flex: 1 1 auto;
   }
 
   .impact-item {
     display: flex;
     align-items: flex-start;
-    gap: 1.8mm;
+    gap: 1.6mm;
   }
 
   .impact-item-icon {
-    font-size: 9pt;
+    font-size: 8.5pt;
     line-height: 1.2;
   }
 
   .impact-item-title {
-    font-size: 6.8pt;
+    font-size: 6.6pt;
     font-weight: 800;
     color: var(--green-text);
     text-transform: uppercase;
   }
 
   .impact-item-desc {
-    font-size: 7.5pt;
+    font-size: 7.3pt;
     color: var(--text-dark);
     font-weight: 600;
-    line-height: 1.3;
+    line-height: 1.26;
   }
 
   /* =====================================================================
@@ -777,10 +745,10 @@
     background: var(--bg-light);
     border: 1.4px solid var(--navy);
     border-radius: 5px;
-    padding: 2.2mm 3.2mm;
+    padding: 1.9mm 3mm;
     display: flex;
     flex-direction: column;
-    gap: 1.3mm;
+    gap: 1.1mm;
     position: relative;
     z-index: 1;
     flex-shrink: 0;
@@ -791,11 +759,11 @@
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid #cbd5e1;
-    padding-bottom: 0.8mm;
+    padding-bottom: 0.7mm;
   }
 
   .try-it-title {
-    font-size: 8.3pt;
+    font-size: 8.1pt;
     font-weight: 900;
     color: var(--navy);
     text-transform: uppercase;
@@ -810,7 +778,7 @@
   .prompt-badge {
     background: #0284c7;
     color: var(--white);
-    font-size: 6.5pt;
+    font-size: 6.4pt;
     font-weight: 800;
     padding: 1.5px 6px;
     border-radius: 2px;
@@ -820,10 +788,10 @@
   }
 
   .prompt-quote {
-    font-size: 7.8pt;
+    font-size: 7.6pt;
     font-style: italic;
     color: var(--text-dark);
-    line-height: 1.34;
+    line-height: 1.32;
     flex: 1;
   }
 
@@ -835,7 +803,7 @@
     align-items: center;
     justify-content: space-between;
     border-top: 1.5px solid var(--navy);
-    padding-top: 1.4mm;
+    padding-top: 1.3mm;
     position: relative;
     z-index: 1;
     gap: 3mm;
@@ -934,12 +902,12 @@
   }
 
   /* =====================================================================
-     PAGE 2: PLAIN-ENGLISH WORKPLACE GUIDE & SAFETY SHIELD (ZERO GAPS)
+     PAGE 2: HANDS-ON STORY, TOOL-SPECIFIC SAFETY & GENERAL AI CORNER
      ===================================================================== */
   .p2-main-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 3.5mm;
+    gap: 3.2mm;
     flex: 1 1 auto;
     align-items: stretch;
     position: relative;
@@ -950,70 +918,60 @@
   .dossier-col {
     display: flex;
     flex-direction: column;
-    gap: 2.6mm;
+    gap: 2.3mm;
   }
 
   .dossier-card {
     background: var(--white);
     border: 1.2px solid var(--border-grey);
     border-radius: 5px;
-    padding: 2.6mm 3mm;
+    padding: 2.3mm 2.8mm;
     display: flex;
     flex-direction: column;
-    gap: 1.6mm;
+    gap: 1.4mm;
   }
 
   .dossier-card.grow {
     flex: 1 1 auto;
   }
 
-  .quickstart-step {
+  .arch-grid {
     display: flex;
-    align-items: flex-start;
-    gap: 2mm;
+    flex-direction: column;
+    gap: 1.1mm;
     background: var(--bg-light);
     border: 1px solid #e2e8f0;
     border-radius: 4px;
     padding: 1.8mm 2.2mm;
   }
 
-  .quickstart-badge {
-    background: var(--navy);
-    color: var(--white);
-    font-size: 6.8pt;
-    font-weight: 800;
-    padding: 1.5px 6px;
-    border-radius: 3px;
-    flex-shrink: 0;
-  }
-
-  .quickstart-body {
-    font-size: 7.8pt;
-    line-height: 1.38;
+  .arch-item {
+    font-size: 7.7pt;
+    line-height: 1.34;
     color: var(--text-dark);
   }
 
-  .quickstart-body strong { color: var(--navy); }
+  .arch-item strong { color: var(--navy); }
 
   .case-study-card {
     background: var(--blue-bg);
     border: 1.2px solid var(--blue-border);
     border-radius: 4px;
-    padding: 2.4mm 2.8mm;
+    padding: 2.1mm 2.5mm;
     display: flex;
     flex-direction: column;
-    gap: 1.6mm;
+    gap: 1.3mm;
   }
 
   .case-title {
-    font-size: 8.6pt;
+    font-size: 8.4pt;
     font-weight: 800;
     color: #1e40af;
   }
 
   .case-row {
-    font-size: 7.9pt;
-    line-height: 1.38;
+    font-size: 7.7pt;
+    line-height: 1.34;
     color: #1e3a8a;
   }
 
@@ -1021,58 +979,64 @@
     background: var(--white);
     border: 1px dashed #60a5fa;
     border-radius: 3px;
-    padding: 1.8mm 2.2mm;
-    font-size: 7.8pt;
+    padding: 1.5mm 2mm;
+    font-size: 7.6pt;
     color: #0f172a;
     font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.32;
   }
 
-  .arch-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 1.3mm;
+  /* 3 Prompts to Try Today */
+  .dept-prompt-item {
     background: var(--bg-light);
     border: 1px solid #e2e8f0;
-    border-radius: 4px;
-    padding: 2mm 2.4mm;
+    border-left: 3px solid #0284c7;
+    border-radius: 3px;
+    padding: 1.4mm 2mm;
   }
 
-  .arch-item {
-    font-size: 7.8pt;
-    line-height: 1.36;
+  .dept-prompt-lbl {
+    font-size: 6.9pt;
+    font-weight: 800;
+    color: #0369a1;
+    text-transform: uppercase;
+    margin-bottom: 0.3mm;
+  }
+
+  .dept-prompt-body {
+    font-size: 7.5pt;
+    font-style: italic;
     color: var(--text-dark);
+    line-height: 1.3;
   }
-
-  .arch-item strong { color: var(--navy); }
 
   /* Governance Matrix */
   .matrix-table {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 2.2mm;
+    gap: 2mm;
   }
 
   .matrix-col-green {
     background: var(--green-bg);
     border: 1.2px solid var(--green-border);
     border-radius: 4px;
-    padding: 2.2mm 2.5mm;
+    padding: 2mm 2.2mm;
   }
 
   .matrix-col-red {
     background: var(--red-bg);
     border: 1.2px solid var(--red-border);
     border-radius: 4px;
-    padding: 2.2mm 2.5mm;
+    padding: 2mm 2.2mm;
   }
 
   .matrix-header {
-    font-size: 7.4pt;
+    font-size: 7.2pt;
     font-weight: 800;
     text-transform: uppercase;
-    margin-bottom: 1.2mm;
-    padding-bottom: 0.8mm;
+    margin-bottom: 1mm;
+    padding-bottom: 0.7mm;
     border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   }
 
@@ -1083,14 +1047,14 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 1.3mm;
+    gap: 1.1mm;
   }
 
   .matrix-list li {
-    font-size: 7.5pt;
-    line-height: 1.34;
+    font-size: 7.4pt;
+    line-height: 1.3;
     position: relative;
-    padding-left: 3mm;
+    padding-left: 2.8mm;
   }
 
   .matrix-list-green li::before {
@@ -1109,72 +1073,109 @@
     font-weight: bold;
   }
 
-  /* FAQ & Human Check */
+  /* FAQ */
   .faq-list {
     display: flex;
     flex-direction: column;
-    gap: 1.6mm;
+    gap: 1.4mm;
   }
 
   .faq-item {
     background: var(--bg-light);
     border: 1px solid #e2e8f0;
     border-radius: 4px;
-    padding: 2mm 2.4mm;
+    padding: 1.7mm 2.2mm;
   }
 
   .faq-q {
-    font-size: 7.9pt;
+    font-size: 7.8pt;
     font-weight: 800;
     color: var(--navy);
-    margin-bottom: 0.4mm;
+    margin-bottom: 0.35mm;
   }
 
   .faq-a {
-    font-size: 7.6pt;
+    font-size: 7.5pt;
     color: var(--text-muted);
-    line-height: 1.35;
+    line-height: 1.32;
   }
 
-  .hitl-box {
-    background: #fdfaf6;
-    border: 1px solid #fed7aa;
-    border-radius: 4px;
-    padding: 2mm 2.4mm;
+  /* Weekly General AI Corner Card (Rotating Mini-Series on Page 2) */
+  .general-ai-card {
+    background: linear-gradient(135deg, #F5F3FF 0%, #EFF6FF 100%);
+    border: 1.4px solid var(--purple-border);
+    border-left: 4px solid #7C3AED;
+    border-radius: 5px;
+    padding: 2.6mm 3mm;
     display: flex;
     flex-direction: column;
-    gap: 1.4mm;
+    justify-content: flex-start;
+    gap: 1.8mm;
+    flex: 1 1 auto;
   }
 
-  .hitl-item {
+  .general-ai-header {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
+    justify-content: space-between;
     gap: 2mm;
-    font-size: 7.6pt;
-    line-height: 1.34;
   }
 
-  .hitl-badge {
-    background: var(--navy);
-    color: var(--white);
-    font-size: 6.5pt;
+  .general-ai-kicker {
+    font-size: 7.8pt;
+    font-weight: 900;
+    color: var(--purple-text);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .general-ai-pill {
+    background: #7C3AED;
+    color: #ffffff;
+    font-size: 6.6pt;
     font-weight: 800;
-    padding: 1px 5px;
-    border-radius: 3px;
-    flex-shrink: 0;
+    padding: 1.5px 7px;
+    border-radius: 999px;
   }
 
-  .hitl-text strong { color: #9a3412; }
-  .hitl-text span { color: var(--text-muted); }
+  .general-ai-title {
+    font-size: 9.6pt;
+    font-weight: 900;
+    color: var(--navy);
+  }
+
+  .general-ai-body {
+    font-size: 8.1pt;
+    color: var(--text-dark);
+    line-height: 1.44;
+  }
+
+  .general-ai-takeaway {
+    background: #ffffff;
+    border: 1px solid var(--purple-border);
+    border-radius: 4px;
+    padding: 1.8mm 2.2mm;
+    font-size: 7.7pt;
+    line-height: 1.38;
+    color: #312e81;
+  }
+
+  .general-ai-next {
+    font-size: 7pt;
+    font-weight: 700;
+    color: var(--purple-text);
+    border-top: 1px dashed var(--purple-border);
+    padding-top: 1.2mm;
+  }
 
   /* =====================================================================
-     CLOSING PAGE: AI WORLD PULSE BAR GRAPH + 14 MRO DEPARTMENTS INDEX
+     CLOSING PAGE: AI WORLD PULSE BAR GRAPH + MRO THEME TOPICS
      ===================================================================== */
   .pulse-hero {
     background: linear-gradient(135deg, #09182c 0%, #102a49 100%);
     color: var(--white);
     border-radius: 6px;
-    padding: 2.3mm 3.4mm;
+    padding: 2.2mm 3.4mm;
     position: relative;
     z-index: 1;
     flex-shrink: 0;
@@ -1211,17 +1212,62 @@
     line-height: 1.32;
   }
 
-  /* Visual Bar Graph Card */
-  .chart-card {
+  /* Author Market Share Stacked Bar */
+  .share-card {
     background: var(--white);
-    border: 1.4px solid var(--border-grey);
+    border: 1.2px solid var(--border-grey);
     border-radius: 6px;
-    padding: 2.2mm 3.2mm;
+    padding: 1.8mm 3mm;
     position: relative;
     z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: 1.5mm;
+    gap: 1.1mm;
+    flex-shrink: 0;
+  }
+
+  .stacked-bar {
+    height: 4.5mm;
+    width: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    background: #e2e8f0;
+    border: 1px solid #cbd5e1;
+  }
+
+  .stacked-seg {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6.6pt;
+    font-weight: 800;
+    color: #ffffff;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .share-legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.3mm 3.2mm;
+    font-size: 7.1pt;
+    color: var(--text-dark);
+    font-weight: 700;
+  }
+
+  /* Visual Horizontal Bar Graph Card */
+  .chart-card {
+    background: var(--white);
+    border: 1.4px solid var(--border-grey);
+    border-radius: 6px;
+    padding: 2.1mm 3.2mm;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4mm;
     flex-shrink: 0;
   }
 
@@ -1230,7 +1276,7 @@
     align-items: center;
     justify-content: space-between;
     border-bottom: 1.2px solid #e2e8f0;
-    padding-bottom: 0.9mm;
+    padding-bottom: 0.8mm;
   }
 
   .chart-axis-note {
@@ -1242,7 +1288,7 @@
   .bar-chart-list {
     display: flex;
     flex-direction: column;
-    gap: 1.4mm;
+    gap: 1.35mm;
   }
 
   .bar-row {
@@ -1283,7 +1329,7 @@
   }
 
   .bar-track {
-    height: 4.5mm;
+    height: 4.4mm;
     background: #f1f5f9;
     border-radius: 3px;
     border: 1px solid #e2e8f0;
@@ -1303,17 +1349,15 @@
     align-items: center;
     justify-content: flex-end;
     gap: 1.5mm;
-    font-size: 7.8pt;
+    font-size: 7.6pt;
     font-weight: 800;
   }
 
-  .bar-tokens-num {
-    color: var(--navy);
-  }
+  .bar-tokens-num { color: var(--navy); }
 
   .trend-up {
     color: #15803d;
-    font-size: 7pt;
+    font-size: 6.9pt;
     background: #dcfce7;
     padding: 0.5px 4px;
     border-radius: 2px;
@@ -1321,7 +1365,7 @@
 
   .trend-down {
     color: #b91c1c;
-    font-size: 7pt;
+    font-size: 6.9pt;
     background: #fee2e2;
     padding: 0.5px 4px;
     border-radius: 2px;
@@ -1330,115 +1374,86 @@
   .chart-legend-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 1.5mm;
-    padding-top: 1.6mm;
+    gap: 1.2mm;
+    padding-top: 1.2mm;
     border-top: 1px dashed #cbd5e1;
-  }
-
-  /* Author Market Share Stacked Bar (#top-models) */
-  .share-card {
-    background: var(--white);
-    border: 1.2px solid var(--border-grey);
-    border-radius: 6px;
-    padding: 1.8mm 3mm;
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 1.1mm;
-    flex-shrink: 0;
-  }
-
-  .stacked-bar {
-    height: 4.5mm;
-    width: 100%;
-    border-radius: 4px;
-    overflow: hidden;
-    display: flex;
-    background: #e2e8f0;
-    border: 1px solid #cbd5e1;
-  }
-
-  .stacked-seg {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 6.6pt;
-    font-weight: 800;
-    color: #ffffff;
-    overflow: hidden;
-    white-space: nowrap;
-  }
-
-  .share-legend-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5mm 3.5mm;
-    font-size: 7.2pt;
-    color: var(--text-dark);
-    font-weight: 700;
   }
 
   .legend-item {
     display: flex;
     align-items: center;
     gap: 1.2mm;
-    font-size: 6.9pt;
+    font-size: 6.8pt;
     color: var(--text-muted);
     font-weight: 700;
   }
 
-  /* 14 MRO Departments Directory Grid */
-  .mro-directory-card {
+  /* MRO-Specific Weekly Newsletter Theme Topics (Replaces Static 14-Dept List) */
+  .themes-directory-card {
     background: var(--bg-light);
     border: 1.2px solid var(--border-grey);
     border-radius: 6px;
-    padding: 2mm 3mm;
+    padding: 2.1mm 3mm;
     position: relative;
     z-index: 1;
     flex: 1 1 auto;
     display: flex;
     flex-direction: column;
-    gap: 1.2mm;
+    gap: 1.4mm;
   }
 
-  .mro-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.1mm 2.5mm;
-    flex: 1 1 auto;
-    align-content: space-between;
-  }
-
-  .mro-dept-row {
+  .themes-list {
     display: flex;
-    align-items: center;
-    gap: 1.8mm;
+    flex-direction: column;
+    gap: 1.25mm;
+    flex: 1 1 auto;
+    justify-content: space-between;
+  }
+
+  .theme-row {
     background: var(--white);
     border: 1px solid #e2e8f0;
+    border-left: 3.5px solid var(--navy);
     border-radius: 4px;
-    padding: 1.1mm 2mm;
-    font-size: 7.5pt;
+    padding: 1.3mm 2.2mm;
+    display: grid;
+    grid-template-columns: 18mm 48mm 1fr;
+    align-items: center;
+    gap: 2.4mm;
   }
 
-  .mro-dept-num {
+  .theme-badge {
     background: var(--navy);
     color: var(--white);
     font-size: 6.8pt;
     font-weight: 800;
-    width: 4.8mm;
-    height: 4.5mm;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 2px;
-    flex-shrink: 0;
+    padding: 2px 5px;
+    border-radius: 3px;
+    text-align: center;
   }
 
-  .mro-dept-name {
+  .theme-title-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2mm;
+  }
+
+  .theme-title {
+    font-size: 7.7pt;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .theme-depts {
+    font-size: 6.7pt;
     font-weight: 700;
-    color: var(--text-dark);
+    color: var(--red);
+  }
+
+  .theme-desc {
+    font-size: 7.2pt;
+    color: var(--text-muted);
+    line-height: 1.28;
   }
 
   .golden-rules-bar {
@@ -1469,11 +1484,10 @@
 {% set page_num_p1 = (tool_idx - 1) * ppt + 1 %}
 
 <!-- =====================================================================
-     PAGE 1: MRO EMPLOYEE SPOTLIGHT (PLAIN-ENGLISH, CONTINUOUS FLOW)
+     PAGE 1: MRO EMPLOYEE SPOTLIGHT (JUSTIFIED, UNIQUE, NON-REPEATING FLOW)
      ===================================================================== -->
 <div class="page">
 
-  <!-- Watermark & Subtle Grid -->
   <div class="grid-watermark" aria-hidden="true"></div>
   <div class="watermark-container" aria-hidden="true">
     <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
@@ -1514,7 +1528,7 @@
     </div>
   </div>
 
-  <!-- HERO: TOOL IDENTITY & EVERYDAY ANALOGY -->
+  <!-- HERO: BIG BOLD TOOL NAME & ANALOGY -->
   <div class="hero-card">
     <div class="hero-top-row">
       <div class="hero-title-group">
@@ -1527,30 +1541,30 @@
 
     <div class="analogy-callout">
       <span class="analogy-icon">💡</span>
-      <div class="analogy-text">
+      <div class="analogy-text justify-text">
         <strong>How to Picture This Tool:</strong>
-        {{ (tool.everyday_analogy or ("Think of " ~ tool.name ~ " like your smartphone's autocorrect, but for whole office memos, checklists, and manuals.")) | highlight_kw }}
+        {{ tool.everyday_analogy | highlight_kw }}
       </div>
     </div>
 
-    <div class="tool-elevator-pitch">{{ tool.overview | highlight_kw }}</div>
+    <div class="tool-elevator-pitch justify-text">{{ tool.overview | highlight_kw }}</div>
   </div>
 
   <!-- MAIN 3-COLUMN BALANCED GRID -->
   <div class="main-grid">
 
-    <!-- Column 1: Step 1 -> Step 2 -> Step 3 + Visual/Prompt -->
+    <!-- Column 1: Step 1 -> Step 2 -> Step 3 -->
     <div class="col-box">
       <div class="section-block">
         <div class="col-title"><span class="red-bar"></span><span class="step-seq">1</span> WHAT IT DOES</div>
-        <div class="text-block">{{ tool.what_it_does | highlight_kw }}</div>
+        <div class="text-block justify-text">{{ tool.what_it_does | highlight_kw }}</div>
       </div>
 
       <div class="section-block">
         <div class="col-title"><span class="red-bar"></span><span class="step-seq">2</span> FIVE EVERYDAY BENEFITS</div>
         <ul class="cap-list">
           {% for cap in tool.key_features %}
-          <li>
+          <li class="justify-text">
             {% if ':' in cap %}
               {% set parts = cap.split(':', 1) %}
               <strong>{{ parts[0].strip() }}:</strong> {{ parts[1].strip() | highlight_kw }}
@@ -1567,43 +1581,9 @@
           <span>✈</span>
           <div class="hal-card-title"><span class="step-seq" style="background: var(--red);">3</span> USE IN HAL MRO</div>
         </div>
-        <div class="hal-card-body">{{ tool.hal_use_case | highlight_kw }}</div>
+        <div class="hal-card-body justify-text">{{ tool.hal_use_case | highlight_kw }}</div>
         <div class="hal-example-badge">DAILY EXAMPLE</div>
-        <div class="hal-example-text">{{ tool.hal_example_workflow | highlight_kw }}</div>
-      </div>
-
-      <!-- Visual Illustration + Gemini Image Prompt -->
-      <div class="visual-prompt-card">
-        <div class="vp-title">
-          <span>🎨 WORKFLOW VISUAL &amp; GEMINI IMAGE PROMPT</span>
-        </div>
-        <div class="vp-visual-frame">
-          {% if tool.image_p1_b64 %}
-            <img src="{{ tool.image_p1_b64 }}" alt="{{ tool.name }} Illustration">
-          {% else %}
-            <svg viewBox="0 0 260 44" width="100%" height="34" xmlns="http://www.w3.org/2000/svg" aria-label="Plain English Workflow Illustration">
-              <rect x="4" y="4" width="68" height="36" rx="5" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/>
-              <text x="38" y="20" text-anchor="middle" font-size="12">📄📚</text>
-              <text x="38" y="34" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#991B1B">Long Booklet</text>
-              <path d="M 76 22 L 91 22" stroke="#0C2340" stroke-width="2"/>
-              <polygon points="89,18 96,22 89,26" fill="#0C2340"/>
-              <rect x="98" y="3" width="64" height="38" rx="6" fill="#0C2340"/>
-              <text x="130" y="19" text-anchor="middle" font-size="13">✨🤖</text>
-              <text x="130" y="34" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#FDE047">Ask Plainly</text>
-              <path d="M 164 22 L 179 22" stroke="#0C2340" stroke-width="2"/>
-              <polygon points="177,18 184,22 177,26" fill="#0C2340"/>
-              <rect x="186" y="4" width="70" height="36" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/>
-              <text x="221" y="20" text-anchor="middle" font-size="12">✅📋</text>
-              <text x="221" y="34" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#166534">Tidy Checklist</text>
-            </svg>
-          {% endif %}
-        </div>
-        {% if tool.image_prompt_p1 %}
-        <div class="vp-prompt-box">
-          <span class="vp-prompt-label">Paste in Gemini (gemini.google.com) to make a custom image:</span>
-          "{{ tool.image_prompt_p1 }}"
-        </div>
-        {% endif %}
+        <div class="hal-example-text justify-text">{{ tool.hal_example_workflow | highlight_kw }}</div>
       </div>
     </div>
 
@@ -1614,11 +1594,11 @@
         <div class="ba-stack">
           <div class="ba-box pain">
             <div class="ba-header">🛑 The Old Manual Way</div>
-            <div class="ba-body">{{ ((tool.before_and_after and tool.before_and_after.pain_before) or "Hours of reading long booklets and typing lists by hand.") | highlight_kw }}</div>
+            <div class="ba-body justify-text">{{ tool.before_and_after.pain_before | highlight_kw }}</div>
           </div>
           <div class="ba-box relief">
             <div class="ba-header">🟢 With This Tool</div>
-            <div class="ba-body">{{ ((tool.before_and_after and tool.before_and_after.relief_after) or "Ask in everyday words and get a neat checklist in under 60 seconds.") | highlight_kw }}</div>
+            <div class="ba-body justify-text">{{ tool.before_and_after.relief_after | highlight_kw }}</div>
           </div>
         </div>
       </div>
@@ -1630,7 +1610,7 @@
           <div class="timeline-step">
             <div class="timeline-num">{{ step.step | default('%02d' % loop.index) }}</div>
             <div class="timeline-heading">{{ step.title }}</div>
-            <div class="timeline-desc">{{ step.desc }}</div>
+            <div class="timeline-desc justify-text">{{ step.desc }}</div>
           </div>
           {% endfor %}
         </div>
@@ -1642,9 +1622,9 @@
           {% for item in tool.where_it_helps %}
           <div class="help-card">
             <div class="help-icon">{{ item.icon | default('🔹') }}</div>
-            <div>
+            <div style="flex: 1;">
               <div class="help-title">{{ item.title }}</div>
-              <div class="help-text">{{ item.desc }}</div>
+              <div class="help-text justify-text">{{ item.desc }}</div>
             </div>
           </div>
           {% endfor %}
@@ -1652,37 +1632,30 @@
       </div>
     </div>
 
-    <!-- Column 3: Step 7 -> Step 8 -->
+    <!-- Column 3: Step 7 Quick Fit -> Step 8 Impact -> Visual & Gemini Image Prompt -->
     <div class="col-box">
-      <div class="snapshot-card">
-        <div class="col-title" style="width: 100%; justify-content: center;"><span class="red-bar"></span><span class="step-seq">7</span> AT-A-GLANCE FLOW</div>
-        <div class="snapshot-flow">
-          <div class="flow-badge">{{ tool.feature_snapshot.input_badge | default('STEP 1: INPUT') }}</div>
-          <div class="flow-icon-circle">{{ tool.feature_snapshot.input_icon | default('📄') }}</div>
-          <div class="flow-label">{{ tool.feature_snapshot.input_title | default('Messy Notes / PDF') }}</div>
-          <div class="flow-subdesc">{{ tool.feature_snapshot.input_desc | default('Standard non-sensitive files') }}</div>
+      <div class="fit-card">
+        <div class="col-title"><span class="red-bar"></span><span class="step-seq">7</span> GOOD FOR &amp; WATCH-OUTS</div>
 
-          <div class="flow-arrow">▼</div>
-
-          <div class="flow-badge" style="background: var(--red);">{{ tool.feature_snapshot.ai_step_badge | default('STEP 2: SIMPLE AI') }}</div>
-          <div class="flow-icon-circle" style="border-color: var(--red);">{{ tool.feature_snapshot.ai_step_icon | default('✨') }}</div>
-          <div class="flow-label">{{ tool.feature_snapshot.ai_step_title | default('Plain English Request') }}</div>
-          <div class="flow-subdesc">{{ tool.feature_snapshot.ai_step_desc | default('Ask like talking to a colleague') }}</div>
-
-          <div class="flow-arrow">▼</div>
-
-          <div class="flow-badge" style="background: var(--green-text);">{{ tool.feature_snapshot.output_badge | default('STEP 3: RESULT') }}</div>
-          <div class="flow-icon-circle" style="border-color: var(--green-text);">{{ tool.feature_snapshot.output_icon | default('✅') }}</div>
-          <div class="flow-label">{{ tool.feature_snapshot.output_title | default('Tidy Output') }}</div>
-          <div class="flow-subdesc">{{ tool.feature_snapshot.output_desc | default('Ready checklist or table') }}</div>
+        <div class="fit-row good justify-text">
+          <span class="fit-lbl">✓ Best Built For</span>
+          {{ tool.quick_fit.good_for | default('Turning everyday unstructured notes into tidy output.') }}
         </div>
 
-        {% if tool.feature_snapshot.key_advantage %}
-        <div class="snapshot-advantage-card">
-          <div class="advantage-badge">KEY TAKEAWAY</div>
-          <div class="advantage-text">{{ tool.feature_snapshot.key_advantage }}</div>
+        <div class="fit-row notfor justify-text">
+          <span class="fit-lbl">✗ Not Built For</span>
+          {{ tool.quick_fit.not_for | default('Classified defense files or signed engineering approvals.') }}
         </div>
-        {% endif %}
+
+        <div class="fit-row warn justify-text">
+          <span class="fit-lbl">⚠ Watch Out For</span>
+          {{ tool.quick_fit.watch_out_for | default('Double-check numbers and part codes against originals.') }}
+        </div>
+
+        <div class="fit-row prep justify-text">
+          <span class="fit-lbl">🧰 Prep Needed</span>
+          {{ tool.quick_fit.prep_needed | default('Standard Chrome/Edge browser · Zero coding') }}
+        </div>
       </div>
 
       <div class="impact-card">
@@ -1694,7 +1667,7 @@
           <div class="impact-item-icon">⏱️</div>
           <div>
             <div class="impact-item-title">Time Saved</div>
-            <div class="impact-item-desc">{{ tool.impact_metrics.time_saved | default('~3 to 5 hrs/week') }}</div>
+            <div class="impact-item-desc">{{ tool.impact_metrics.time_saved }}</div>
           </div>
         </div>
 
@@ -1702,7 +1675,7 @@
           <div class="impact-item-icon">📈</div>
           <div>
             <div class="impact-item-title">Speed Boost</div>
-            <div class="impact-item-desc">{{ tool.impact_metrics.key_metric | default('Up to 70% faster drafts') }}</div>
+            <div class="impact-item-desc">{{ tool.impact_metrics.key_metric }}</div>
           </div>
         </div>
 
@@ -1710,17 +1683,39 @@
           <div class="impact-item-icon">🎯</div>
           <div>
             <div class="impact-item-title">Best MRO Sections</div>
-            <div class="impact-item-desc">{{ tool.impact_metrics.target_departments | default('Technical Records, Stores, QA') }}</div>
+            <div class="impact-item-desc">{{ tool.impact_metrics.target_departments }}</div>
           </div>
         </div>
+      </div>
 
-        <div class="impact-item">
-          <div class="impact-item-icon">🎓</div>
-          <div>
-            <div class="impact-item-title">Skills Needed</div>
-            <div class="impact-item-desc">{{ tool.impact_metrics.learning_curve | default('Zero (Plain English only)') }}</div>
-          </div>
+      <!-- Visual Workflow Illustration + Concise Gemini Prompt (Zero Clipping!) -->
+      <div class="visual-prompt-card">
+        <div class="vp-title">🎨 WORKFLOW VISUAL &amp; GEMINI PROMPT</div>
+        <div class="vp-visual-frame">
+          {% if tool.image_p1_b64 %}
+            <img src="{{ tool.image_p1_b64 }}" alt="{{ tool.name }} Visual">
+          {% else %}
+            <svg viewBox="0 0 250 38" width="100%" height="28" xmlns="http://www.w3.org/2000/svg" aria-label="Tool Visual Flow">
+              <rect x="2" y="3" width="66" height="32" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+              <text x="35" y="16" text-anchor="middle" font-size="11">📄</text>
+              <text x="35" y="29" text-anchor="middle" font-size="7" font-weight="bold" fill="#991B1B">Raw Input</text>
+              <polygon points="73,15 80,19 73,23" fill="#0C2340"/>
+              <rect x="84" y="2" width="80" height="34" rx="5" fill="#0C2340"/>
+              <text x="124" y="15" text-anchor="middle" font-size="11">✨</text>
+              <text x="124" y="29" text-anchor="middle" font-size="7" font-weight="bold" fill="#FDE047">{{ tool.name[:16] }}</text>
+              <polygon points="169,15 176,19 169,23" fill="#0C2340"/>
+              <rect x="180" y="3" width="68" height="32" rx="4" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1"/>
+              <text x="214" y="16" text-anchor="middle" font-size="11">✅</text>
+              <text x="214" y="29" text-anchor="middle" font-size="7" font-weight="bold" fill="#166534">Ready Draft</text>
+            </svg>
+          {% endif %}
         </div>
+        {% if tool.image_prompt_p1 %}
+        <div class="vp-prompt-box justify-text">
+          <span class="vp-prompt-label">Paste in Gemini (gemini.google.com):</span>
+          "{{ tool.image_prompt_p1 }}"
+        </div>
+        {% endif %}
       </div>
     </div>
 
@@ -1729,19 +1724,19 @@
   <!-- STEP 9: 60-SECOND QUICK TRYOUT -->
   <div class="try-it-container">
     <div class="try-it-header-row">
-      <div class="try-it-title">💬 <span class="step-seq">9</span> {{ tool.adaptive_workflow.label | default('60-SECOND QUICK TRYOUT (COPY & PASTE TODAY)') }}</div>
+      <div class="try-it-title">💬 <span class="step-seq">9</span> {{ tool.adaptive_workflow.label }}</div>
       <div style="font-size: 7pt; color: var(--text-muted); font-weight: 700;">READY TO TEST IN BROWSER</div>
     </div>
 
     <div class="prompt-row">
-      <span class="prompt-badge">{{ tool.adaptive_workflow.standard_title | default('EVERYDAY TRYOUT') }}</span>
-      <span class="prompt-quote">"{{ tool.adaptive_workflow.standard_body | default(tool.sample_prompt) }}"</span>
+      <span class="prompt-badge">{{ tool.adaptive_workflow.standard_title }}</span>
+      <span class="prompt-quote justify-text">"{{ tool.adaptive_workflow.standard_body }}"</span>
     </div>
 
     {% if tool.adaptive_workflow.advanced_body %}
     <div class="prompt-row">
-      <span class="prompt-badge" style="background: var(--navy);">{{ tool.adaptive_workflow.advanced_title | default('TABLE SHORTCUT') }}</span>
-      <span class="prompt-quote">"{{ tool.adaptive_workflow.advanced_body }}"</span>
+      <span class="prompt-badge" style="background: var(--navy);">{{ tool.adaptive_workflow.advanced_title }}</span>
+      <span class="prompt-quote justify-text">"{{ tool.adaptive_workflow.advanced_body }}"</span>
     </div>
     {% endif %}
   </div>
@@ -1774,11 +1769,11 @@
     <div>HAL AI TOOLS WEEKLY | MRO EMPLOYEE EDITION</div>
     <div class="next-cue">
       {% if ppt == 2 and tool.page_2_dossier %}
-        NEXT PAGE → Step-by-Step Quickstart, Real MRO Story &amp; Safety Shield
+        NEXT PAGE → {{ tool.name }} Story, Tool Safety &amp; General AI Corner
       {% elif tool_idx < total_tools %}
         NEXT PAGE → Tool {{ '%02d' % (tool_idx + 1) }} Spotlight
       {% elif has_openrouter %}
-        NEXT PAGE → AI World Pulse Graph &amp; 14 MRO Departments Guide
+        NEXT PAGE → AI World Pulse Graph &amp; MRO Theme Guide
       {% else %}
         PAGE {{ '%02d' % page_num_p1 }} OF {{ '%02d' % total_pages }}
       {% endif %}
@@ -1790,8 +1785,8 @@
 
 
 <!-- =====================================================================
-     PAGE 2: PRACTICAL GUIDE, MRO CASE STUDY & DATA SAFETY SHIELD
-     (Rendered when pages_per_tool == 2)
+     PAGE 2: TOOL STORY, 3 PROMPTS, TOOL SAFETY & ROTATING GENERAL AI CORNER
+     (Rendered when pages_per_tool == 2 — Zero Repeated Static Sections!)
      ===================================================================== -->
 {% if ppt == 2 and tool.page_2_dossier %}
 {% set page_num_p2 = (tool_idx - 1) * 2 + 2 %}
@@ -1802,8 +1797,8 @@
   <!-- HEADER -->
   <div class="header-container">
     <div class="header-left">
-      <div class="newsletter-title">{{ tool.name | upper }} — HANDS-ON GUIDE</div>
-      <div class="newsletter-subtitle">Part 2: Getting Started in 3 Steps, Real MRO Example &amp; Safety Rules</div>
+      <div class="newsletter-title">{{ tool.name | upper }} — PRACTICAL WORKSHOP</div>
+      <div class="newsletter-subtitle">Part 2: Real MRO Case Story, Department Prompts &amp; Weekly General AI Corner</div>
     </div>
     <div class="header-right">
       <div class="hal-logo-box">
@@ -1818,7 +1813,7 @@
 
   <!-- SUBHEADER BAND -->
   <div class="subheader-band">
-    <div>CONTINUED FROM PAGE {{ '%02d' % page_num_p1 }} &nbsp;|&nbsp; NO CODING NEEDED &nbsp;|&nbsp; {{ issue.pub_date }}</div>
+    <div>CONTINUED FROM PAGE {{ '%02d' % page_num_p1 }} &nbsp;|&nbsp; TOOL {{ '%02d' % tool_idx }} DEEP-DIVE &nbsp;|&nbsp; {{ issue.pub_date }}</div>
     <div>
       <span class="page-num-pill">PAGE {{ '%02d' % page_num_p2 }} / {{ '%02d' % total_pages }}</span>
     </div>
@@ -1827,90 +1822,77 @@
   <!-- 2-COLUMN FULL-PAGE HANDS-ON GUIDE -->
   <div class="p2-main-grid">
 
-    <!-- Column 1: Quickstart -> Access Details -> Real MRO Case Study -->
+    <!-- Column 1: 1 Access & Files -> 2 MRO Workplace Story + Visual -> 3 Prompts to Try -->
     <div class="dossier-col">
       <div class="dossier-card">
-        <div class="col-title"><span class="red-bar"></span><span class="step-seq">1</span> START IN 3 SIMPLE STEPS (NO IT TICKET)</div>
-        <div class="quickstart-step">
-          <span class="quickstart-badge">STEP 1</span>
-          <div class="quickstart-body">
-            <strong>Open Your Browser:</strong> Go to <strong>{{ tool.website_display or tool.website }}</strong> in Chrome or Edge. No special software installation required.
-          </div>
-        </div>
-        <div class="quickstart-step">
-          <span class="quickstart-badge">STEP 2</span>
-          <div class="quickstart-body">
-            <strong>Add Non-Sensitive Material:</strong> Upload a public manual or paste everyday notes/lists you want organized.
-          </div>
-        </div>
-        <div class="quickstart-step">
-          <span class="quickstart-badge">STEP 3</span>
-          <div class="quickstart-body">
-            <strong>Ask &amp; Review:</strong> Type your request in normal English, check every detail carefully, then copy it into Word or Excel.
-          </div>
-        </div>
-      </div>
-
-      <div class="dossier-card">
-        <div class="col-title"><span class="red-bar"></span><span class="step-seq">2</span> ACCESS &amp; SUPPORTED FILES</div>
+        <div class="col-title"><span class="red-bar"></span><span class="step-seq">1</span> ACCESS &amp; FILE COMPATIBILITY</div>
         <div class="arch-grid">
-          <div class="arch-item"><strong>Where to Open:</strong> {{ tool.page_2_dossier.integration_architecture.environment }}</div>
-          <div class="arch-item"><strong>How It Runs:</strong> {{ tool.page_2_dossier.integration_architecture.computation_model }}</div>
-          <div class="arch-item"><strong>Supported Files:</strong> {{ tool.page_2_dossier.integration_architecture.file_formats }}</div>
-          <div class="arch-item"><strong>First-Time Setup:</strong> {{ tool.page_2_dossier.integration_architecture.setup_instructions }}</div>
+          <div class="arch-item justify-text"><strong>Where to Open:</strong> {{ tool.page_2_dossier.integration_architecture.environment }}</div>
+          <div class="arch-item justify-text"><strong>How It Runs:</strong> {{ tool.page_2_dossier.integration_architecture.computation_model }}</div>
+          <div class="arch-item justify-text"><strong>Supported Inputs:</strong> {{ tool.page_2_dossier.integration_architecture.file_formats }}</div>
+          <div class="arch-item justify-text"><strong>First-Time Setup:</strong> {{ tool.page_2_dossier.integration_architecture.setup_instructions }}</div>
         </div>
       </div>
 
       <div class="dossier-card grow">
-        <div class="col-title"><span class="red-bar"></span><span class="step-seq">3</span> REAL MRO WORKPLACE STORY</div>
+        <div class="col-title"><span class="red-bar"></span><span class="step-seq">2</span> REAL MRO WORKPLACE STORY</div>
         <div class="case-study-card">
           <div class="case-title">🎯 {{ tool.page_2_dossier.case_study.title }}</div>
-          <div class="case-row"><strong>The Problem:</strong> {{ tool.page_2_dossier.case_study.context | highlight_kw }}</div>
-          <div class="case-row"><strong>What They Used:</strong> {{ tool.page_2_dossier.case_study.input_sample | highlight_kw }}</div>
-          <div class="case-row"><strong>How AI Helped:</strong> {{ tool.page_2_dossier.case_study.ai_transformation | highlight_kw }}</div>
-          <div class="case-deliverable">
+          <div class="case-row justify-text"><strong>The Problem:</strong> {{ tool.page_2_dossier.case_study.context | highlight_kw }}</div>
+          <div class="case-row justify-text"><strong>Input Used:</strong> {{ tool.page_2_dossier.case_study.input_sample | highlight_kw }}</div>
+          <div class="case-row justify-text"><strong>How {{ tool.name }} Helped:</strong> {{ tool.page_2_dossier.case_study.ai_transformation | highlight_kw }}</div>
+          <div class="case-deliverable justify-text">
             <strong>Final Result:</strong> {{ tool.page_2_dossier.case_study.final_deliverable | highlight_kw }}
           </div>
         </div>
 
-        <!-- Story Visual + Gemini Image Prompt -->
-        <div class="visual-prompt-card" style="margin-top: 1mm;">
-          <div class="vp-title">
-            <span>🎨 STORY VISUAL &amp; GEMINI IMAGE PROMPT</span>
-          </div>
+        <div class="visual-prompt-card" style="margin-top: 0.6mm;">
+          <div class="vp-title">🎨 STORY VISUAL &amp; GEMINI IMAGE PROMPT</div>
           <div class="vp-visual-frame">
             {% if tool.image_p2_b64 %}
               <img src="{{ tool.image_p2_b64 }}" alt="{{ tool.name }} Workplace Story Visual">
             {% else %}
-              <svg viewBox="0 0 280 54" width="100%" height="44" xmlns="http://www.w3.org/2000/svg" aria-label="Before vs After MRO Story Visual">
-                <rect x="4" y="4" width="116" height="46" rx="5" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/>
-                <text x="62" y="23" text-anchor="middle" font-size="13">🗂️📄😫</text>
-                <text x="62" y="39" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#991B1B">BEFORE: 4 hrs Manual Work</text>
-                <path d="M 124 27 L 148 27" stroke="#0C2340" stroke-width="2.2"/>
-                <polygon points="146,23 154,27 146,31" fill="#0C2340"/>
-                <rect x="158" y="4" width="118" height="46" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/>
-                <text x="217" y="23" text-anchor="middle" font-size="13">📊✅😊</text>
-                <text x="217" y="39" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#166534">AFTER: 4 min Clean Table</text>
+              <svg viewBox="0 0 280 42" width="100%" height="34" xmlns="http://www.w3.org/2000/svg" aria-label="Before vs After Story Visual">
+                <rect x="4" y="3" width="116" height="36" rx="5" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/>
+                <text x="62" y="18" text-anchor="middle" font-size="11">🗂️📄😫</text>
+                <text x="62" y="32" text-anchor="middle" font-size="7.2" font-weight="bold" fill="#991B1B">BEFORE: Slow Manual Work</text>
+                <path d="M 124 21 L 148 21" stroke="#0C2340" stroke-width="2"/>
+                <polygon points="146,17 154,21 146,25" fill="#0C2340"/>
+                <rect x="158" y="3" width="118" height="36" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/>
+                <text x="217" y="18" text-anchor="middle" font-size="11">📊✅😊</text>
+                <text x="217" y="32" text-anchor="middle" font-size="7.2" font-weight="bold" fill="#166534">AFTER: Clean Verified Result</text>
               </svg>
             {% endif %}
           </div>
           {% if tool.image_prompt_p2 %}
-          <div class="vp-prompt-box">
-            <span class="vp-prompt-label">Paste in Gemini (gemini.google.com) to generate story photo:</span>
+          <div class="vp-prompt-box justify-text">
+            <span class="vp-prompt-label">Paste in Gemini (gemini.google.com):</span>
             "{{ tool.image_prompt_p2 }}"
           </div>
           {% endif %}
         </div>
       </div>
+
+      {% if tool.page_2_dossier.quick_prompts_3 %}
+      <div class="dossier-card">
+        <div class="col-title"><span class="red-bar"></span><span class="step-seq">3</span> 3 THINGS TO ASK {{ tool.name | upper }} TODAY</div>
+        {% for qp in tool.page_2_dossier.quick_prompts_3[:3] %}
+        <div class="dept-prompt-item">
+          <div class="dept-prompt-lbl">{{ qp.dept }}</div>
+          <div class="dept-prompt-body justify-text">"{{ qp.prompt }}"</div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
     </div>
 
-    <!-- Column 2: Safety Shield -> Quality Checks -> Employee FAQ -->
+    <!-- Column 2: 4 Tool Safety Shield -> 5 Tool-Specific FAQ -> 6 Rotating Weekly General AI Corner -->
     <div class="dossier-col">
       <div class="dossier-card">
-        <div class="col-title"><span class="red-bar"></span><span class="step-seq">4</span> EMPLOYEE DATA SAFETY SHIELD</div>
+        <div class="col-title"><span class="red-bar"></span><span class="step-seq">4</span> DATA SAFETY FOR {{ tool.name | upper }}</div>
         <div class="matrix-table">
           <div class="matrix-col-green">
-            <div class="matrix-header matrix-header-green">🟢 GREEN LIGHT (SAFE)</div>
+            <div class="matrix-header matrix-header-green">🟢 SAFE TO INPUT</div>
             <ul class="matrix-list matrix-list-green">
               {% for p in tool.page_2_dossier.governance_matrix.permitted_data %}
               <li>{{ p }}</li>
@@ -1919,7 +1901,7 @@
           </div>
 
           <div class="matrix-col-red">
-            <div class="matrix-header matrix-header-red">🔴 RED LIGHT (NEVER)</div>
+            <div class="matrix-header matrix-header-red">🔴 NEVER UPLOAD</div>
             <ul class="matrix-list matrix-list-red">
               {% for p in tool.page_2_dossier.governance_matrix.prohibited_data %}
               <li>{{ p }}</li>
@@ -1930,34 +1912,40 @@
       </div>
 
       <div class="dossier-card">
-        <div class="col-title"><span class="red-bar"></span><span class="step-seq">5</span> 3-POINT CHECK BEFORE SHARING</div>
-        <div class="hitl-box">
-          <div class="hitl-item">
-            <span class="hitl-badge">CHECK 1</span>
-            <div class="hitl-text"><strong>Verify Facts:</strong> <span>Match numbers, part codes, and dates against the original manual.</span></div>
-          </div>
-          <div class="hitl-item">
-            <span class="hitl-badge">CHECK 2</span>
-            <div class="hitl-text"><strong>Safety Scrub:</strong> <span>Ensure no secret project names, drawings, or passwords were entered.</span></div>
-          </div>
-          <div class="hitl-item">
-            <span class="hitl-badge">CHECK 3</span>
-            <div class="hitl-text"><strong>Supervisor Sign-Off:</strong> <span>Review final drafts with your section lead before official issue.</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="dossier-card grow">
-        <div class="col-title"><span class="red-bar"></span><span class="step-seq">6</span> COMMON EMPLOYEE QUESTIONS</div>
+        <div class="col-title"><span class="red-bar"></span><span class="step-seq">5</span> QUESTIONS ABOUT {{ tool.name | upper }}</div>
         <div class="faq-list">
-          {% for f in tool.page_2_dossier.enterprise_faq %}
+          {% for f in tool.page_2_dossier.enterprise_faq[:3] %}
           <div class="faq-item">
             <div class="faq-q">❓ {{ f.q }}</div>
-            <div class="faq-a">💡 {{ f.a }}</div>
+            <div class="faq-a justify-text">💡 {{ f.a }}</div>
           </div>
           {% endfor %}
         </div>
       </div>
+
+      <!-- Rotating Weekly General AI Corner (Different Topic per Tool & Issue!) -->
+      {% if tool.general_ai_corner %}
+      <div class="general-ai-card">
+        <div class="general-ai-header">
+          <span class="general-ai-kicker"><span class="step-seq" style="background: #7C3AED;">6</span> WEEKLY GENERAL AI CORNER</span>
+          <span class="general-ai-pill">{{ tool.general_ai_corner.badge | default('AI LITERACY') }}</span>
+        </div>
+        <div class="general-ai-title">{{ tool.general_ai_corner.title }}</div>
+        <div class="general-ai-body justify-text">{{ tool.general_ai_corner.body | highlight_kw }}</div>
+        {% if tool.general_ai_corner.takeaway %}
+        <div class="general-ai-takeaway justify-text">
+          <strong>💡 Shop-Floor Action:</strong> {{ tool.general_ai_corner.takeaway }}
+        </div>
+        {% endif %}
+        <div class="general-ai-next">
+          {% if tool_idx < total_tools %}
+            ▶ Continue to Tool {{ '%02d' % (tool_idx + 1) }} on the next page for a new AI tool and another General AI lesson.
+          {% else %}
+            ▶ Turn to the Final Page for Live OpenRouter Global Usage Graphs &amp; Next Week&rsquo;s MRO Themes.
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
     </div>
 
   </div><!-- /p2-main-grid -->
@@ -1991,7 +1979,7 @@
       {% if tool_idx < total_tools %}
         NEXT PAGE → Tool {{ '%02d' % (tool_idx + 1) }} Spotlight
       {% elif has_openrouter %}
-        NEXT PAGE → AI World Pulse Graph &amp; 14 MRO Departments Guide
+        NEXT PAGE → AI World Pulse Graph &amp; MRO Theme Guide
       {% else %}
         END OF ISSUE #{{ '%02d' % issue.issue_number }}
       {% endif %}
@@ -2006,7 +1994,7 @@
 
 
 <!-- =====================================================================
-     FINAL PAGE: AI WORLD PULSE (BAR CHART + LEGEND) & 14 HAL MRO DEPARTMENTS
+     FINAL PAGE: AI WORLD PULSE BAR GRAPH + MRO-SPECIFIC NEWSLETTER THEMES
      ===================================================================== -->
 {% if has_openrouter %}
 <div class="page">
@@ -2017,7 +2005,7 @@
   <div class="header-container">
     <div class="header-left">
       <div class="newsletter-title">{{ issue.title | default('HAL AI TOOLS WEEKLY') }}</div>
-      <div class="newsletter-subtitle">Closing Brief: AI World Usage Graph &amp; HAL MRO Department Quick Reference</div>
+      <div class="newsletter-subtitle">Closing Brief: AI World Usage Graph &amp; Weekly MRO Theme Roadmap</div>
     </div>
     <div class="header-right">
       <div class="hal-logo-box">
@@ -2032,7 +2020,7 @@
 
   <!-- SUBHEADER BAND -->
   <div class="subheader-band">
-    <div>OPENROUTER.AI WEEKLY PULSE &amp; 14-DEPARTMENT MRO REFERENCE &nbsp;|&nbsp; {{ issue.pub_date }}</div>
+    <div>OPENROUTER.AI WEEKLY PULSE &amp; MRO NEWSLETTER THEME TRACKS &nbsp;|&nbsp; {{ issue.pub_date }}</div>
     <div>
       <span class="page-num-pill">PAGE {{ '%02d' % total_pages }} / {{ '%02d' % total_pages }}</span>
     </div>
@@ -2044,7 +2032,7 @@
       <div class="pulse-title">📊 AI World Pulse · Top AI Models &amp; Weekly Leaderboard</div>
       <span class="pulse-period-pill">OpenRouter.ai Live · {{ issue.openrouter_rankings.period | default('This Week') }} (Data: {{ issue.openrouter_rankings.as_of_date }})</span>
     </div>
-    <div class="pulse-explainer">
+    <div class="pulse-explainer justify-text">
       <strong>How to read these graphs:</strong> The first bar shows which AI makers hold the largest global request share (#top-models). The 10-row bar chart below shows which specific AI models processed the most text ("tokens", in trillions) this week (#leaderboard-table).
     </div>
   </div>
@@ -2052,7 +2040,7 @@
   <!-- TOP MODELS: AUTHOR MARKET SHARE STACKED BAR (#top-models) -->
   {% if issue.openrouter_rankings.market_share %}
   <div class="share-card">
-    <div class="chart-header-row" style="padding-bottom: 1mm;">
+    <div class="chart-header-row" style="padding-bottom: 0.8mm;">
       <div class="col-title" style="border-bottom: none; padding-bottom: 0;"><span class="red-bar"></span> TOP MODELS SHARE BY MAKER (OPENROUTER #TOP-MODELS)</div>
       <div class="chart-axis-note">Global Share of AI Requests</div>
     </div>
@@ -2100,7 +2088,6 @@
       {% endfor %}
     </div>
 
-    <!-- Color Legend Key -->
     <div class="chart-legend-grid">
       {% for m in issue.openrouter_rankings.models[:10] %}
       <div class="legend-item">
@@ -2111,24 +2098,20 @@
     </div>
   </div>
 
-  <!-- 14 HAL MRO DEPARTMENTS AI REFERENCE DIRECTORY -->
-  <div class="mro-directory-card">
-    <div class="col-title"><span class="red-bar"></span> WHERE AI HELPS ACROSS ALL 14 HAL MRO DEPARTMENTS</div>
-    <div class="mro-grid">
-      <div class="mro-dept-row"><span class="mro-dept-num">01</span><span class="mro-dept-name">Aircraft Induction &amp; Inspection</span></div>
-      <div class="mro-dept-row"><span class="mro-dept-num">08</span><span class="mro-dept-name">Landing Gear Maintenance</span></div>
-      <div class="mro-dept-row"><span class="mro-dept-num">02</span><span class="mro-dept-name">Technical Records &amp; Documentation</span></div>
-      <div class="mro-dept-row"><span class="mro-dept-num">09</span><span class="mro-dept-name">Structural Repair &amp; Sheet Metal</span></div>
-      <div class="mro-dept-row"><span class="mro-dept-num">03</span><span class="mro-dept-name">Planning &amp; Production Control</span></div>
-      <div class="mro-dept-row"><span class="mro-dept-num">10</span><span class="mro-dept-name">NDT (Non-Destructive Testing)</span></div>
-      <div class="mro-dept-row"><span class="mro-dept-num">04</span><span class="mro-dept-name">Airframe Maintenance</span></div>
-      <div class="mro-dept-row"><span class="mro-dept-num">11</span><span class="mro-dept-name">Painting &amp; Surface Finishing</span></div>
-      <div class="mro-dept-row"><span class="mro-dept-num">05</span><span class="mro-dept-name">Engine Maintenance</span></div>
-      <div class="mro-dept-row"><span class="mro-dept-num">12</span><span class="mro-dept-name">Quality Assurance (QA)</span></div>
-      <div class="mro-dept-row"><span class="mro-dept-num">06</span><span class="mro-dept-name">Avionics &amp; Electrical Systems</span></div>
-      <div class="mro-dept-row"><span class="mro-dept-num">13</span><span class="mro-dept-name">Stores &amp; Supply Chain Management</span></div>
-      <div class="mro-dept-row"><span class="mro-dept-num">07</span><span class="mro-dept-name">Mechanical Systems &amp; Accessories</span></div>
-      <div class="mro-dept-row"><span class="mro-dept-num">14</span><span class="mro-dept-name">Ground Testing &amp; Flight Testing</span></div>
+  <!-- MRO-SPECIFIC NEWSLETTER THEME TOPICS (FOR NEXT-ISSUE CUSTOM TOPIC / FOCUS) -->
+  <div class="themes-directory-card">
+    <div class="col-title"><span class="red-bar"></span> MRO-SPECIFIC NEWSLETTER THEME TOPICS (FOR &ldquo;CUSTOM TOPIC / FOCUS&rdquo;)</div>
+    <div class="themes-list">
+      {% for th in (issue.mro_themes or mro_themes or []) %}
+      <div class="theme-row">
+        <span class="theme-badge">{{ th.code }}</span>
+        <div class="theme-title-col">
+          <div class="theme-title">{{ th.title }}</div>
+          <div class="theme-depts">{{ th.departments }}</div>
+        </div>
+        <div class="theme-desc justify-text">{{ th.focus_summary }}</div>
+      </div>
+      {% endfor %}
     </div>
   </div>
 
@@ -2143,7 +2126,7 @@
   <!-- BOTTOM STRAP -->
   <div class="bottom-strap">
     <div>HAL AI TOOLS WEEKLY | SOURCE: OPENROUTER.AI/RANKINGS</div>
-    <div class="next-cue">END OF ISSUE #{{ '%02d' % issue.issue_number }} — SEE YOU NEXT WEEK!</div>
+    <div class="next-cue">END OF ISSUE #{{ '%02d' % issue.issue_number }} — PICK AN MRO THEME FOR NEXT WEEK!</div>
     <div>PAGE {{ '%02d' % total_pages }} OF {{ '%02d' % total_pages }}</div>
   </div>
 

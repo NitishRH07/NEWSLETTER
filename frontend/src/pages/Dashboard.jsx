@@ -360,41 +360,41 @@ export default function Dashboard() {
                     rows={3}
                   />
                   <div className="prompt-suggestions-row">
-                    <span className="suggestions-tag">MRO Quick Topics:</span>
+                    <span className="suggestions-tag">MRO Theme Tracks:</span>
                     <button
                       type="button"
                       className="prompt-chip"
-                      onClick={() => setCustomPrompt('Focus on easy AI tools for Aircraft Induction, Airframe Maintenance, and NDT inspection checklists')}
+                      onClick={() => setCustomPrompt('Focus on easy AI tools for Technical Records, maintenance manuals, and SOP flowchart creation')}
                     >
-                      ✈ Inspection &amp; NDT
-                    </button>
-                    <button
-                      type="button"
-                      className="prompt-chip"
-                      onClick={() => setCustomPrompt('Focus on simple AI tools for Technical Records, maintenance manuals, and SOP flowchart creation')}
-                    >
-                      📋 Technical Records
+                      📋 Theme A: Technical Records
                     </button>
                     <button
                       type="button"
                       className="prompt-chip"
                       onClick={() => setCustomPrompt('Focus on plain-English AI helpers for Stores & Supply Chain inventory tracking and vendor quote comparison')}
                     >
-                      📦 Stores &amp; Supply Chain
+                      📦 Theme B: Stores &amp; Supply Chain
                     </button>
                     <button
                       type="button"
                       className="prompt-chip"
                       onClick={() => setCustomPrompt('Focus on AI tools for Engine, Avionics, Landing Gear, and Mechanical Maintenance shift handover notes')}
                     >
-                      🔧 Engine &amp; Avionics MRO
+                      🔧 Theme C: Shop-Floor Handover
                     </button>
                     <button
                       type="button"
                       className="prompt-chip"
-                      onClick={() => setCustomPrompt('Focus on easy AI tools for Quality Assurance (QA), Planning & Production Control, and Ground/Flight Testing reports')}
+                      onClick={() => setCustomPrompt('Focus on easy AI tools for Aircraft Induction, NDT inspection checklists, and Quality Assurance reporting')}
                     >
-                      ✅ QA &amp; Planning
+                      ✈ Theme D: QA &amp; NDT Reporting
+                    </button>
+                    <button
+                      type="button"
+                      className="prompt-chip"
+                      onClick={() => setCustomPrompt('Focus on easy AI tools for Planning & Production Control, visual SOP diagrams, and Ground/Flight Testing reports')}
+                    >
+                      ✅ Theme E: Planning &amp; Training
                     </button>
                   </div>
                 </div>

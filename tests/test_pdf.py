@@ -12,6 +12,7 @@ from backend.template_engine.html_renderer import HTMLRenderer
 from backend.pdf_generator.pdf_creator import PDFCreator
 from backend.content_generation.content_generator import ContentGenerator
 from backend.services.openrouter_service import DEFAULT_OPENROUTER_RANKINGS, DEFAULT_MARKET_SHARE
+from backend.research.tool_researcher import MRO_NEWSLETTER_THEMES
 
 
 SAMPLE_RAW_TOOL = {
@@ -63,6 +64,7 @@ def test_html_renderer_single_template():
             "pub_date": "29 November 2026",
             "title": "HAL AI TOOLS WEEKLY",
             "pages_per_tool": 2,
+            "mro_themes": MRO_NEWSLETTER_THEMES,
             "openrouter_rankings": {
                 "period": "This Week",
                 "as_of_date": "Nov 28, 2026",
@@ -73,11 +75,14 @@ def test_html_renderer_single_template():
     )
     assert "ChatPDF" in html
     assert 'class="kw-hl"' in html
+    assert "justify-text" in html
     assert "How to Picture This Tool" in html
     assert "The Old Manual Way" in html
     assert "With This Tool" in html
-    assert "GEMINI IMAGE PROMPT" in html
-    assert "AI World Pulse" in html
+    assert "GOOD FOR &amp; WATCH-OUTS" in html
+    assert "WEEKLY GENERAL AI CORNER" in html
+    assert "MRO-SPECIFIC NEWSLETTER THEME TOPICS" in html
+    assert "WHERE AI HELPS ACROSS ALL 14 HAL MRO DEPARTMENTS" not in html
     assert "DeepSeek V4.1 Flash 1017" in html
     assert "TOP MODELS SHARE BY MAKER" in html
     assert "PAGE 01 OF 03" in html

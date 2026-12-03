@@ -3,6 +3,7 @@
 import re
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup, escape
+from backend.research.tool_researcher import MRO_NEWSLETTER_THEMES
 
 
 def highlight_kw(text: str) -> Markup:
@@ -52,4 +53,7 @@ class HTMLRenderer:
             **issue_info,
         }
         render_ctx.setdefault("pages_per_tool", 1)
+        if not issue_info.get("mro_themes"):
+            issue_info["mro_themes"] = MRO_NEWSLETTER_THEMES
+        render_ctx.setdefault("mro_themes", issue_info["mro_themes"])
         return template.render(**render_ctx)
