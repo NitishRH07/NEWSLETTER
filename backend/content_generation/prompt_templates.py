@@ -5,6 +5,7 @@ class PromptTemplate(str):
     """String template that provides default empty strings for optional sections."""
     def format(self, *args, **kwargs):
         kwargs.setdefault("custom_focus_section", "")
+        kwargs.setdefault("anti_repetition_section", "")
         return super().format(*args, **kwargs)
 
 
@@ -59,6 +60,7 @@ Your readers are NON-TECHNICAL employees across HAL's MRO (Maintenance, Repair &
 - Research Data:
 {research_data}
 {custom_focus_section}
+{anti_repetition_section}
 
 ## Required JSON Schema
 {{

@@ -74,6 +74,7 @@ class ContentGenerator:
         custom_focus: str | None = None,
         issue_number: int = 1,
         tool_index: int = 1,
+        prior_tools_summary: list[str] | None = None,
     ) -> dict:
         """
         Generate structured, non-repeating content for a single AI tool.
@@ -85,12 +86,23 @@ class ContentGenerator:
                 f"Tailor all examples and MRO scenarios towards: {custom_focus}\n"
             )
 
+        anti_repetition_section = ""
+        if prior_tools_summary:
+            joined = "\n".join(f"- {item}" for item in prior_tools_summary)
+            anti_repetition_section = (
+                f"\n## CROSS-TOOL ANTI-REPETITION DIRECTIVE (CRITICAL)\n"
+                f"Earlier tools in THIS SAME issue already used these analogies, MRO departments, and case study scenarios:\n"
+                f"{joined}\n"
+                f"You MUST pick a COMPLETELY DIFFERENT analogy, DIFFERENT primary MRO departments, and a COMPLETELY NEW real MRO case study & tryout prompt for {tool_data.get('name', 'this tool')}.\n"
+            )
+
         prompt = TOOL_CONTENT_PROMPT.format(
             tool_name=tool_data.get("name", "Unknown Tool"),
             category=tool_data.get("category", "AI Tool"),
             website=tool_data.get("website", ""),
             research_data=tool_data.get("research_data", "No research data available."),
             custom_focus_section=custom_focus_section,
+            anti_repetition_section=anti_repetition_section,
         )
 
         raw = await self.gemini.generate(prompt)

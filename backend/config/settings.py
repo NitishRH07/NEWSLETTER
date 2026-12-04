@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     openrouter_api_key: str = ""
     groq_api_key: str = ""
+    settings_lock_password: str = ""
     search_api_key: str = ""
     search_engine: str = "duckduckgo"
 
@@ -32,6 +33,7 @@ class Settings(BaseSettings):
     class Config:
         env_file = "config/.env"
         env_file_encoding = "utf-8"
+        protected_namespaces = ()
 
 
 settings = Settings()

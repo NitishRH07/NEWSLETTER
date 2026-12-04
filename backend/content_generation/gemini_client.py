@@ -1,4 +1,4 @@
-"""Gemini API client wrapper with multi-model cascade & optional OpenRouter/Groq fallback."""
+"""Gemini API client wrapper with multi-model cascade & live OpenRouter/Groq fallback."""
 
 import asyncio
 import logging
@@ -20,9 +20,16 @@ MODELS_TO_TRY = [
     "gemini-flash-lite-latest",
 ]
 
+# Active verified Groq text models (December 2026)
+GROQ_MODELS_TO_TRY = [
+    "openai/gpt-oss-120b",
+    "qwen/qwen3.8-27b",
+    "openai/gpt-oss-20b",
+]
+
 
 class GeminiClient:
-    """Thin async wrapper around Gemini SDK with fast geo-block detection & OpenRouter/Groq fallback."""
+    """Thin async wrapper around Gemini SDK with fast geo-block detection & Groq/OpenRouter fallback."""
 
     def __init__(self):
         self.model = None
@@ -33,7 +40,7 @@ class GeminiClient:
         if not settings.gemini_api_key or settings.gemini_api_key.startswith("your_"):
             raise ValueError(
                 "Gemini API key is not configured. "
-                "Please enter a valid GEMINI_API_KEY in the Settings page or in config/.env."
+                "Please enter a valid GEMINI_API_KEY in config/.env or server environment."
             )
         genai.configure(api_key=settings.gemini_api_key)
 
@@ -68,8 +75,18 @@ class GeminiClient:
         return extra[:5]
 
     async def _try_openai_compatible_fallback(self, prompt: str) -> str | None:
-        """Optional fallback to OpenRouter or Groq if Gemini is geo-blocked (requires env key)."""
-        providers = []
+        """Fallback to Groq or OpenRouter if Gemini fails or is geo-blocked."""
+        providers: list[tuple[str, str, str, str]] = []
+
+        if settings.groq_api_key and not settings.groq_api_key.startswith("your_"):
+            for groq_model in GROQ_MODELS_TO_TRY:
+                providers.append((
+                    "Groq",
+                    "https://api.groq.com/openai/v1/chat/completions",
+                    settings.groq_api_key,
+                    groq_model,
+                ))
+
         if settings.openrouter_api_key and not settings.openrouter_api_key.startswith("your_"):
             providers.append((
                 "OpenRouter",
@@ -77,40 +94,46 @@ class GeminiClient:
                 settings.openrouter_api_key,
                 "deepseek/deepseek-chat-v3-0324:free",
             ))
-        if settings.groq_api_key and not settings.groq_api_key.startswith("your_"):
-            providers.append((
-                "Groq",
-                "https://api.groq.com/openai/v1/chat/completions",
-                settings.groq_api_key,
-                "llama-3.3-70b-versatile",
-            ))
 
         for label, url, api_key, model_id in providers:
             try:
                 logger.info("Trying %s fallback model %s...", label, model_id)
-                async with httpx.AsyncClient(timeout=40.0) as client:
+                body = {
+                    "model": model_id,
+                    "messages": [{"role": "user", "content": prompt}],
+                    "temperature": 0.35,
+                    "max_tokens": 6000,
+                }
+                if "json" in prompt.lower():
+                    body["response_format"] = {"type": "json_object"}
+                async with httpx.AsyncClient(timeout=45.0) as client:
                     resp = await client.post(
                         url,
                         headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-                        json={
-                            "model": model_id,
-                            "messages": [{"role": "user", "content": prompt}],
-                            "temperature": 0.4,
-                        },
+                        json=body,
                     )
+                    if resp.status_code == 400 and "response_format" in body:
+                        body.pop("response_format", None)
+                        resp = await client.post(
+                            url,
+                            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+                            json=body,
+                        )
                     if resp.status_code == 200:
                         text = resp.json()["choices"][0]["message"]["content"]
                         if text:
                             logger.info("Successfully generated content with %s (%s)", label, model_id)
                             return text
+                    else:
+                        logger.warning("%s model %s returned HTTP %d: %s", label, model_id, resp.status_code, resp.text[:200])
             except Exception as exc:
-                logger.warning("%s fallback failed: %s", label, exc)
+                logger.warning("%s fallback (%s) failed: %s", label, model_id, exc)
         return None
 
     async def generate(self, prompt: str) -> str:
         """
         Generate text from `prompt` using Gemini, breaking early on geo-blocks
-        and falling back to OpenRouter/Groq if configured.
+        and falling back to Groq/OpenRouter if configured.
         """
         last_error = None
 

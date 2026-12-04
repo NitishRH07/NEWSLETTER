@@ -87,8 +87,9 @@ class ContentService:
         except Exception as or_err:
             logger.warning("Could not fetch OpenRouter rankings: %s", or_err)
 
-        # 1. Generate content for each tool
+        # 1. Generate content for each tool (passing prior summaries to prevent repetition)
         tools_content = []
+        prior_tools_summary: list[str] = []
         for idx, tool in enumerate(tools_research, start=1):
             logger.info("Generating content for tool %d: %s", idx, tool.get("name"))
             try:
@@ -97,9 +98,10 @@ class ContentService:
                     custom_focus=custom_focus,
                     issue_number=issue_number,
                     tool_index=idx,
+                    prior_tools_summary=prior_tools_summary,
                 )
             except Exception as exc:
-                logger.warning("Gemini generation failed for %r: %s — using structured fallback", tool.get("name"), exc)
+                logger.warning("LLM generation failed for %r: %s — using structured fallback", tool.get("name"), exc)
                 content = self.generator._validate_and_patch(
                     {
                         "name": tool.get("name", "AI Tool"),
@@ -114,6 +116,11 @@ class ContentService:
                     tool_index=idx,
                 )
             content["tool_number"] = idx
+            depts_used = ", ".join(d.get("title", "") for d in content.get("where_it_helps", []) if isinstance(d, dict))
+            story_title = (content.get("page_2_dossier") or {}).get("case_study", {}).get("title", "")
+            prior_tools_summary.append(
+                f"{content.get('name')}: departments=[{depts_used}], story='{story_title}', analogy='{content.get('everyday_analogy', '')[:80]}'"
+            )
             # Optional auto-generated PNG illustrations (gracefully skips if free-tier quota is 0)
             if content.get("image_prompt_p1"):
                 img1 = await self.image_service.generate_image_b64(content["image_prompt_p1"])

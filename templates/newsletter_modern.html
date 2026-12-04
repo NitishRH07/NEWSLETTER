@@ -1711,9 +1711,9 @@
           {% endif %}
         </div>
         {% if tool.image_prompt_p1 %}
-        <div class="vp-prompt-box justify-text">
+        <div class="vp-prompt-box">
           <span class="vp-prompt-label">Paste in Gemini (gemini.google.com):</span>
-          "{{ tool.image_prompt_p1 }}"
+          <span class="justify-text" style="display: block;">&ldquo;{{ tool.image_prompt_p1.strip('"') }}&rdquo;</span>
         </div>
         {% endif %}
       </div>
@@ -1730,13 +1730,13 @@
 
     <div class="prompt-row">
       <span class="prompt-badge">{{ tool.adaptive_workflow.standard_title }}</span>
-      <span class="prompt-quote justify-text">"{{ tool.adaptive_workflow.standard_body }}"</span>
+      <span class="prompt-quote justify-text">&ldquo;{{ tool.adaptive_workflow.standard_body.strip('"') }}&rdquo;</span>
     </div>
 
     {% if tool.adaptive_workflow.advanced_body %}
     <div class="prompt-row">
       <span class="prompt-badge" style="background: var(--navy);">{{ tool.adaptive_workflow.advanced_title }}</span>
-      <span class="prompt-quote justify-text">"{{ tool.adaptive_workflow.advanced_body }}"</span>
+      <span class="prompt-quote justify-text">&ldquo;{{ tool.adaptive_workflow.advanced_body.strip('"') }}&rdquo;</span>
     </div>
     {% endif %}
   </div>
@@ -1865,9 +1865,9 @@
             {% endif %}
           </div>
           {% if tool.image_prompt_p2 %}
-          <div class="vp-prompt-box justify-text">
+          <div class="vp-prompt-box">
             <span class="vp-prompt-label">Paste in Gemini (gemini.google.com):</span>
-            "{{ tool.image_prompt_p2 }}"
+            <span class="justify-text" style="display: block;">&ldquo;{{ tool.image_prompt_p2.strip('"') }}&rdquo;</span>
           </div>
           {% endif %}
         </div>
@@ -1879,7 +1879,7 @@
         {% for qp in tool.page_2_dossier.quick_prompts_3[:3] %}
         <div class="dept-prompt-item">
           <div class="dept-prompt-lbl">{{ qp.dept }}</div>
-          <div class="dept-prompt-body justify-text">"{{ qp.prompt }}"</div>
+          <div class="dept-prompt-body justify-text">&ldquo;{{ qp.prompt.strip('"') }}&rdquo;</div>
         </div>
         {% endfor %}
       </div>

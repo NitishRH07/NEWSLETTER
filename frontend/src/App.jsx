@@ -44,10 +44,6 @@ function Layout({ children }) {
             <span className="nav-icon">📚</span>
             <span>Issue Archive</span>
           </NavLink>
-          <NavLink to="/settings" className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}>
-            <span className="nav-icon">⚙️</span>
-            <span>System Settings</span>
-          </NavLink>
         </nav>
 
         {/* Sidebar Footer with Live Status */}

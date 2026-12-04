@@ -30,8 +30,14 @@ export const newsletterApi = {
 }
 
 export const settingsApi = {
-  get: () => API.get('/settings'),
-  update: (data) => API.put('/settings', data),
+  lockStatus: () => API.get('/settings/lock-status'),
+  unlock: (password) => API.post('/settings/unlock', { password }),
+  get: (lockPassword = '') => API.get('/settings', {
+    headers: lockPassword ? { 'X-Settings-Lock': lockPassword } : {},
+  }),
+  update: (data, lockPassword = '') => API.put('/settings', data, {
+    headers: lockPassword ? { 'X-Settings-Lock': lockPassword } : {},
+  }),
 }
 
 export const historyApi = {
